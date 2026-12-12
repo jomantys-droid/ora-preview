@@ -1,5 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="dark">
+<link rel="modulepreload" href="./assets/js/three.module.js"><link rel="modulepreload" href="./assets/js/three.core.js">
+<script>setTimeout(function(){if(!window.__ora)document.documentElement.classList.add("static")},6000)</script>
 <title>ora.design — FOLD homepage, review prototype (not published)</title>
 <style>
 @font-face{font-family:Manrope;src:url(./assets/fonts/manrope-latin-wght-normal.woff2);font-weight:200 800}
@@ -25,10 +27,13 @@ h1 em{display:block;font-size:1.22em;line-height:1} h1 em i{font-style:normal;co
 #c1,#c2,#c3,#c4{visibility:hidden;opacity:0}   /* before the script runs only the hero shows */
 /* work */
 .cards{display:grid;gap:10px;perspective:1200px}
-.card{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:10px;border:1px solid #2a2440;border-radius:14px;background:rgba(12,9,24,.82)}
-.card svg{width:96px;height:84px;border-radius:8px;background:#0b0816;display:block}
+.card{display:grid;grid-template-columns:80px 1fr;gap:14px;align-items:center;padding:10px;border:1px solid #2a2440;border-radius:14px;background:rgba(12,9,24,.82)}
+.card svg{width:80px;height:70px;border-radius:8px;background:#0b0816;display:block}
 .card b{display:block;font-weight:600;font-size:16px}
 .card p{font-size:13px;line-height:1.45;color:#cfcbd9}
+.card.lt{display:block;padding:6px 10px}
+.card.lt svg{width:100%;height:auto;aspect-ratio:360/188;background:none;will-change:transform}
+.card.lt small{margin:2px 0 0}
 .card small{display:block;font:400 10px Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--v3);margin-bottom:4px}
 /* capabilities */
 ul.cap{list-style:none;font-size:17px;line-height:1;display:grid;gap:13px;text-shadow:0 0 12px #050409,0 0 4px #050409}
@@ -60,8 +65,11 @@ nav .links{display:none} nav .menu{font:400 12px Mono,monospace;letter-spacing:.
  .sub{font-size:clamp(16px,1.2vw,21px)}
  #c0{justify-content:flex-end;padding-bottom:13vh}
  .cards{grid-template-columns:repeat(3,1fr);gap:2vw;max-width:1500px}
+ .cards{grid-template-columns:1fr 1fr 1.9fr}
  .card{display:block;padding:14px}
+ .card.lt{display:flex;flex-direction:column;justify-content:center;padding:14px}
  .card svg{width:100%;height:min(30vh,19vw);margin-bottom:16px}
+ .card.lt svg{height:auto;max-height:36vh;margin:0 0 8px}
  .card:nth-child(1){transform:rotateY(7deg)} .card:nth-child(3){transform:rotateY(-7deg)}
  .card b{font-size:20px} .card p{font-size:15px}
  ul.cap{grid-template-columns:auto auto;justify-content:start;column-gap:4vw;row-gap:2.6vh;font-size:clamp(17px,1.5vw,26px)}
@@ -77,6 +85,40 @@ nav .links{display:none} nav .menu{font:400 12px Mono,monospace;letter-spacing:.
  #cta{left:auto;right:4vw;top:auto;bottom:5vh;translate:none}
  #lip{top:calc(var(--sh,100svh)*.76);height:calc(var(--sh,100svh)*.24)}
 }
+/* phone held sideways */
+@media (orientation:landscape) and (max-height:520px){
+ nav{padding:12px max(24px,env(safe-area-inset-left))} nav svg{height:22px}
+ .ch{padding:52px max(24px,env(safe-area-inset-right)) 14px max(24px,env(safe-area-inset-left));justify-content:center}
+ h1{font-size:40px} #c0{padding-bottom:60px} h2{font-size:26px;margin-bottom:12px;max-width:none}
+ .eb{margin-bottom:6px;font-size:11px} .sub{margin-top:8px;font-size:14px}
+ .cards{grid-template-columns:1fr 1fr 1.7fr;gap:10px}
+ .card{padding:8px} .card svg{height:74px;margin-bottom:8px} .card b{font-size:14px} .card p{font-size:12px} .card.lt{padding:8px}
+ .card.lt svg{height:auto;max-height:40vh;margin:0} #c1{padding-bottom:52px}
+ ul.cap{font-size:15px;row-gap:10px} .hint{margin-top:12px}
+ #c3{padding-top:21vh} ol.steps{grid-template-columns:repeat(3,1fr);gap:8px 14px}
+ ol.steps li{min-height:0;padding-top:5px;font-size:12px;display:grid;grid-template-columns:24px 1fr} ol.steps b{font-size:13px;margin:0}
+ .acc{font-size:11px;margin-top:8px;max-width:70ch}
+ #c4{padding-bottom:44px} #c4 h2{font-size:30px;max-width:20ch} footer{bottom:8px}
+ #cta{padding:12px 18px;bottom:12px;font-size:11px}
+ #c4 .hint{margin-top:8px}
+}
+/* shorter phones (toolbars shown): everything stays clear of the button */
+@media (max-width:699px) and (max-height:700px){
+ #c3{padding-top:calc(var(--sh,100svh)*.21)} #c3 .eb{margin-bottom:8px} #c3 h2{font-size:8.2vw;margin-bottom:10px}
+ ol.steps{gap:4px} ol.steps li{padding-top:4px;font-size:12px;line-height:1.35} ol.steps b{font-size:13px} .acc{margin-top:6px;font-size:11px}
+}
+@media (max-width:699px) and (max-height:600px){
+ .ch{padding-top:66px;padding-bottom:84px} h2{margin-bottom:12px} .eb{margin-bottom:8px}
+ .card{grid-template-columns:56px 1fr;padding:7px 10px} .card svg{width:56px;height:44px} .card p{display:none} .card small{margin-bottom:1px}
+ .cards{gap:8px} .card.lt svg{width:auto;height:128px;margin:0 auto}
+ #c0{padding-bottom:104px}
+ ol.steps{grid-template-columns:1fr 1fr;gap:6px 12px} ol.steps li{grid-template-columns:20px 1fr} #c3{padding-top:calc(var(--sh,100svh)*.21)}
+}
+/* no script in time (slow or failed download): a plain readable page. No WebGL: give the dark type its pale face. */
+.static .ch{position:static;height:auto;min-height:70svh;visibility:visible!important;opacity:1!important;transform:none!important}
+.static #c3{background:var(--off)} .static #c4 footer{position:static;margin-top:40px}
+.static nav{position:absolute} .static #lip,.static #cta,.static #gl,.static #spacer{display:none}
+.nogl #c3{background:linear-gradient(transparent 14%,var(--off) 17%)} .nogl #gl{display:none}
 </style>
 <canvas id="gl"></canvas>
 
@@ -89,13 +131,21 @@ nav .links{display:none} nav .menu{font:400 12px Mono,monospace;letter-spacing:.
  <h2>Selected <em>experiments</em></h2>
  <div class="cards">
   <article class="card"><svg viewBox="0 0 96 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M70-4C30 14 16 50 52 88H100V-4Z" fill="#140c2e" stroke="#7F4DFE" stroke-width="2"/><path d="M0 70Q30 52 96 72" fill="none" stroke="#4520B0"/></svg><div><small>Study</small><b>One surface</b><p>The fold you are scrolling through.</p></div></article>
-  <article class="card"><svg viewBox="0 0 96 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#7F4DFE"><ellipse cx="58" cy="38" rx="6" ry="4"/><ellipse cx="57" cy="39" rx="15" ry="11"/><path d="M24 40C28 14 78 12 86 36S66 70 46 64 21 56 24 40Z"/><path d="M10 44C12 2 94-2 96 34S74 84 42 78 9 66 10 44Z"/><path d="M-2 50C-6-8 108-20 108 34S80 98 38 92-1 76-2 50Z"/></svg><div><small>Experiment · to be built</small><b>Violet Contour</b><p>Lines that part around your finger.</p></div></article>
-  <article class="card"><svg viewBox="0 0 96 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><text x="48" y="55" text-anchor="middle" fill="#F2F1F4" font-family="Manrope" font-weight="200" font-size="40">ąčė</text><path d="M8 66H88" stroke="#7F4DFE"/></svg><div><small>Study · to be built</small><b>Lithuanian, large</b><p>Our letters at display size.</p></div></article>
+  <article class="card"><svg viewBox="0 0 96 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#7F4DFE"><ellipse cx="58" cy="38" rx="6" ry="4"/><ellipse cx="57" cy="39" rx="15" ry="11"/><path d="M24 40C28 14 78 12 86 36S66 70 46 64 21 56 24 40Z"/><path d="M10 44C12 2 94-2 96 34S74 84 42 78 9 66 10 44Z"/><path d="M-2 50C-6-8 108-20 108 34S80 98 38 92-1 76-2 50Z"/></svg><div><small>Experiment · live in Capabilities</small><b>Violet Contour</b><p>Lines that answer your touch.</p></div></article>
+  <article class="card lt"><svg id="spec" viewBox="0 0 360 188" role="img" aria-label="Šviesa ir erdvė. Lithuanian letters set as display type." lang="lt">
+   <defs><clipPath id="sU"><path id="cU" d="M0 0H360V84C270 138 160 72 0 130Z"/></clipPath><clipPath id="sD"><path id="cD" d="M0 130C160 72 270 138 360 84V188H0Z"/></clipPath>
+    <linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="160"><stop offset="0" stop-color="#D9CCFF"/><stop offset="1" stop-color="#8B5CFF"/></linearGradient>
+    <g id="word" font-family="ISerif,serif" font-style="italic"><text x="10" y="80" font-size="82">Šviesa</text><text x="350" y="148" font-size="72" text-anchor="end">ir erdvė</text></g></defs>
+   <g clip-path="url(#sU)"><use href="#word" fill="#F2F1F4"/></g>
+   <g clip-path="url(#sD)"><use id="low" href="#word" fill="url(#fg)" transform="translate(10.5 0) skewX(-6)"/></g>
+   <path id="seam" d="M0 130C160 72 270 138 360 84" fill="none" stroke="#7F4DFE" stroke-width="1.2"/>
+   <text x="180" y="181" text-anchor="middle" font-family="Manrope" font-weight="300" font-size="15" letter-spacing="3" fill="#cfcbd9">Ą Č Ę Ė Į Š Ų Ū Ž</text>
+  </svg><small>Study · Lithuanian in display type</small></article>
  </div></section>
 
 <section class="ch" id="c2"><p class="eb">Capabilities</p><h2>What we <em>create</em></h2>
  <ul class="cap"><li><span>01</span>Premium websites</li><li><span>02</span>E-commerce experiences</li><li><span>03</span>Landing pages</li><li><span>04</span>Interactive 3D experiences</li><li><span>05</span>Architectural visualisation</li><li><span>06</span>Motion design</li><li><span>07</span>AI-powered advertising</li><li><span>08</span>Product visuals</li><li><span>09</span>Brand identity</li></ul>
- <p class="hint">Touch or point: the lines part</p></section>
+ <p class="hint">Touch, drag or point: the lines answer</p></section>
 
 <section class="ch" id="c3"><p class="eb">Process</p><h2>Human vision, <em>AI-powered execution.</em></h2>
  <ol class="steps"><li><span>01</span><div><b>Discover</b>Research the business, find the opportunities.</div></li><li><span>02</span><div><b>Strategise</b>Direction, structure, goals, concept.</div></li><li><span>03</span><div><b>Design</b>Visual systems and interactions.</div></li><li><span>04</span><div><b>Create</b>AI-assisted workflows speed up production.</div></li><li><span>05</span><div><b>Refine</b>Human direction, quality checks, testing.</div></li><li><span>06</span><div><b>Deliver</b>Implementation, launch, support.</div></li></ol>
@@ -106,7 +156,7 @@ nav .links{display:none} nav .menu{font:400 12px Mono,monospace;letter-spacing:.
  <p class="hint">This form is not active yet.</p>
  <footer><span>[Legal name] · [Registration no.]</span> <span>Privacy · EN · LT</span></footer></section>
 </main>
-<noscript><style>.ch{position:static;height:auto;min-height:60vh;visibility:visible!important;opacity:1!important}#c3{background:var(--off)}#c4 footer{position:static;margin-top:40px}#lip,#cta,#gl{display:none}</style></noscript>
+<noscript><style>.card.lt svg{will-change:auto}.ch{position:static;height:auto;min-height:60vh;visibility:visible!important;opacity:1!important}#c3{background:var(--off)}#c4 footer{position:static;margin-top:40px}#lip,#cta,#gl{display:none}</style></noscript>
 
 <svg id="lip" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
  <defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="75" x2="0" y2="200"><stop offset="0" stop-color="#120a2a" stop-opacity=".96"/><stop offset="1" stop-color="#050409"/></linearGradient></defs>
@@ -123,13 +173,13 @@ nav .links{display:none} nav .menu{font:400 12px Mono,monospace;letter-spacing:.
 import * as THREE from 'three';
 const Q=new URLSearchParams(location.search), $=s=>document.querySelector(s);
 const reduce=Q.has('reduce')||matchMedia('(prefers-reduced-motion: reduce)').matches;
-const phone=innerWidth<700, FIX=Q.has('t')?+Q.get('t'):null;
+const phone=innerWidth<700||(matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<700), FIX=Q.has('t')?+Q.get('t'):null;
 const canvas=$('#gl');
 let R=null; try{R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){}
 const cap=+(Q.get('dpr')||(phone?1.5:1.75)); let dpr=Math.min(devicePixelRatio,cap);
 const STEPS=[1.75,1.5,1.25,1];
 /* one surface, one draw call. Shape work is in the vertex shader; the fragment shader only lights it. */
-const common=`uniform float uT,uM,uLv,uPtrK,uRest; uniform vec2 uE,uPtr; uniform int uA,uB; uniform float uPh;`;
+const common=`uniform float uT,uM,uLv,uPtrK,uRest,uR; uniform vec2 uE,uPtr; uniform int uA,uB; uniform float uPh;`;
 const vert=common+`
 varying vec2 vQ; varying vec3 vW,vN; varying float vD,vS,vL,vH,vC,vP;
 float sig(float d){return 1./(1.+exp(clamp(d/.34,-30.,30.)));}
@@ -152,7 +202,7 @@ float wave(vec2 q){ return q.y-(uLv+.34*sin(q.x*.45+.6+uT*.12)+.02*q.x); }
 float hgt(vec2 q,out float d,out float s,out float l,out float terr){
  vec3 v=st(uA,q); if(uM>0.) v=mix(v,st(uB,q),uM);
  d=v.x; s=sig(d); terr=v.z;
- if(uPtrK>0.&&terr!=0.){ vec2 pq=q-uPtr; vec2 wq=uPtr+pq*(1.-uPtrK*.9*exp(-dot(pq,pq)/9.)); terr=mix(st(uA,wq).z,st(uB,wq).z,uM); }   // the lines part around the pointer
+ if(uPtrK>0.&&terr!=0.){ vec2 pq=q-uPtr; float g=exp(-dot(pq,pq)/(uR*3.)); vec2 wq=uPtr+pq*(1.-uPtrK*.6*g); terr=mix(st(uA,wq).z,st(uB,wq).z,uM)+uPtrK*1.05*exp(-dot(pq,pq)/uR); }
  float h=s*v.y+terr+.22*sin(q.x*.5+q.y*.4+uT*.25)*s;
  float wd=wave(q); l=sig(wd);
  return mix(h,3.6+.16*sin(q.x*.55+q.y*.22)+.07*sin(q.y*.9-q.x*.3),l); }
@@ -160,7 +210,7 @@ void main(){ vec3 p=position; vQ=p.xy; float d,s,l,t,a,b,c,e; const float E=.07;
  float h=hgt(p.xy,d,s,l,t);
  float hx=hgt(p.xy+vec2(E,0.),a,b,c,e)-hgt(p.xy-vec2(E,0.),a,b,c,e);
  float hy=hgt(p.xy+vec2(0.,E),a,b,c,e)-hgt(p.xy-vec2(0.,E),a,b,c,e);
- vN=vec3(-hx/(2.*E),-hy/(2.*E),1.); vD=d; vS=s; vL=l; vH=t; vC=clamp(t/1.1,0.,1.); vec2 pp=p.xy-uPtr; vP=1.-uPtrK*exp(-dot(pp,pp)/3.2);
+ vN=vec3(-hx/(2.*E),-hy/(2.*E),1.); vD=d; vS=s; vL=l; vH=t; vC=clamp(t/1.1,0.,1.); vec2 pp=p.xy-uPtr; vP=uPtrK*exp(-dot(pp,pp)/(uR*2.5));
  p.z+=h; vec4 w=modelMatrix*vec4(p,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w;}`;
 const frag=common+`
 varying vec2 vQ; varying vec3 vW,vN; varying float vD,vS,vL,vH,vC,vP;
@@ -175,7 +225,7 @@ void main(){
  col+=vio*(.20*exp(-abs(vD)*1.5)+.07*exp(-abs(vD)*.38));                 // soft glow along the edge, no bloom pass
  float k=vH*4.2, g=abs(fract(k-.5)-.5)/max(fwidth(k),1e-4);              // Violet Contour: isolines of this same surface
  float line=(1.-smoothstep(0.,1.35,g))*smoothstep(.06,.45,vH)*(1.-vS);
- col+=mix(vio*.85,vec3(.73,.64,1.),vC*vC)*line*vP*mix(.9,.68,uPh);
+ col+=mix(vio*.85,vec3(.73,.64,1.),vC*vC)*line*mix(.9,.68,uPh)*(1.+vP*.9);
  float face=smoothstep(.40,.62,vL);                                       // pale face of the fold
  vec3 pale=vec3(.949,.945,.957)-vec3(.09,.095,.055)*(1.-df/L.z*.72)*.55-vec3(.16,.2,.02)*pow(fr,3.)*.6;
  pale=clamp(pale,0.,.957);
@@ -188,15 +238,16 @@ void main(){
  col+=vec3(.66,.52,1.)*(1.-smoothstep(0.,1.6,abs(vD)/max(fwidth(vD),1e-4)))*uRest*.85;
  col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.*1.6;   // dither: no banding in the glow
  gl_FragColor=vec4(col,1.);}`;
-const U={uT:{value:0},uM:{value:0},uLv:{value:-20},uPtrK:{value:0},uRest:{value:0},uE:{value:new THREE.Vector2()},uPtr:{value:new THREE.Vector2()},uA:{value:0},uB:{value:1},uPh:{value:phone?1:0}};
-const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(phone?44:32,1,.1,100);
-const seg=phone?[150,250]:[280,170]; const mesh=new THREE.Mesh(new THREE.PlaneGeometry(phone?22:46,phone?30:26,seg[0],seg[1]),new THREE.ShaderMaterial({uniforms:U,vertexShader:vert,fragmentShader:frag}));
+const U={uT:{value:0},uM:{value:0},uLv:{value:-20},uPtrK:{value:0},uRest:{value:0},uR:{value:phone?1.3:2.},uE:{value:new THREE.Vector2()},uPtr:{value:new THREE.Vector2()},uA:{value:0},uB:{value:1},uPh:{value:0}};
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.1,100);
+const mesh=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.ShaderMaterial({uniforms:U,vertexShader:vert,fragmentShader:frag}));
 mesh.position.z=-6; scene.add(mesh);
 /* camera per chapter: x, y, z, lookY */
-const CAM=phone?[[.5,0,15,0],[0,.2,14.2,0],[0,-3.2,14,-.4],[0,0,15,0],[0,1.0,15,.3]]
-               :[[1.5,0,15,0],[0,.2,13.8,0],[-1.0,-4.2,13.4,-.5],[0,0,15,0],[0,1.3,14.6,.4]];
+const CAM_P=[[.5,0,15,0],[0,.2,14.2,0],[0,-3.2,14,-.4],[0,0,15,0],[0,1.0,15,.3]], CAM_L=[[1.5,0,15,0],[0,.2,13.8,0],[-1.0,-4.2,13.4,-.5],[0,0,15,0],[0,1.3,14.6,.4]];
+let CAM=CAM_L, tall=null;
+function shape(q){ if(q===tall)return; tall=q; cam.fov=q?44:32; U.uPh.value=q?1:0; CAM=q?CAM_P:CAM_L; mesh.geometry.dispose(); mesh.geometry=new THREE.PlaneGeometry(q?22:46,q?30:26,q?150:280,q?250:170); }
 const BASE=[0,1,2,3,3];
-const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(), hit=new THREE.Vector3(), plane=new THREE.Plane(new THREE.Vector3(0,0,1),5);
+const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(), hit=new THREE.Vector3(), plane=new THREE.Plane(new THREE.Vector3(0,0,1),2);
 const cl=(x,a,b)=>Math.min(b,Math.max(a,x)), sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)}, mixn=(a,b,t)=>a+(b-a)*t;
 let W=0,H=0,SEG=1,lockW=0,lockH=0,SH=0,LH=0;
 const coarse=matchMedia('(pointer:coarse)').matches;
@@ -206,10 +257,10 @@ function measure(){ const w=innerWidth,h=innerHeight; if(coarse&&w===lockW&&Math
  const d=document.documentElement.style; d.setProperty('--sh',SH+'px'); d.setProperty('--lh',LH+'px'); return true }
 function size(force){ if(!measure()&&!force)return; const w=innerWidth,h=canvas.clientHeight||innerHeight;
  SEG=SH*(phone?1.1:1.8); $('#spacer').style.height=(4*SEG+LH)+'px';
- H=21*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)); W=H*w/h; U.uE.value.set(W,H);
+ shape(w<h); H=21*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)); W=H*w/h; U.uE.value.set(W,H);
  cam.aspect=w/h; cam.updateProjectionMatrix(); if(R){R.setPixelRatio(dpr); R.setSize(w,h,false);} }
-addEventListener('resize',()=>{const turned=innerWidth!==lockW; size(false); dirty=true;
- if(turned)setTimeout(()=>{lockW=0;size(false);dirty=true},350)});   // rotation: viewport units can lag the event
+addEventListener('resize',()=>{const turned=innerWidth!==lockW, keep=tp; size(false); dirty=true;
+ if(turned){const hold_=()=>{scrollTo(0,keep*SEG);tp=p=keep;wake()}; hold_(); setTimeout(()=>{lockW=0;size(false);hold_()},350)}});   // rotation: same section, and viewport units can lag   // rotation: viewport units can lag the event
 const ch=[0,1,2,3,4].map(i=>$('#c'+i)), lip=$('#lip'), cta=$('#cta');
 let p=0,tp=0,dirty=true,ptr={x:0,y:0,k:0,tx:0,ty:0,tk:0};
 const vis=(i,u)=>{ const IN=[[-2,-1],[.48,.86],[1.66,1.94],[2.86,3.02],[3.72,3.96]][i], OUT=[[.14,.56],[1.42,1.66],[2.36,2.54],[3.36,3.48],[9,10]][i];
@@ -224,6 +275,10 @@ function dom(u){
  lip.style.transform=`translate3d(${(-u*1.2).toFixed(2)}%,${(down*105).toFixed(1)}%,0)`;
  cta.style.transform=`translate3d(0,${(sm(3.55,3.9,u)*180).toFixed(1)}px,0)`; cta.style.visibility=u>3.9?'hidden':'visible';
 }
+const cU=$('#cU'),cD=$('#cD'),seam=$('#seam'),low=$('#low'); let sc=null;
+function spec(u){ const c=Math.round(cl(110-(u-1)*170,40,160)); if(c===sc||Math.abs(u-1)>1)return; sc=c;
+ const e=`C270 ${c+28} 160 ${c-38} 0 ${c+20}`, f=`M0 ${c+20}C160 ${c-38} 270 ${c+28} 360 ${c-26}`;
+ cU.setAttribute('d',`M0 0H360V${c-26}${e}Z`); cD.setAttribute('d',f+'V188H0Z'); seam.setAttribute('d',f); low.setAttribute('transform',`translate(${(c*.105).toFixed(1)} 0) skewX(-6)`); }
 function gl(u,t){
  if(!R)return; const k=Math.min(3,Math.floor(u)), f=u-k, m=sm(k?.2:.03,.96,f);
  U.uA.value=BASE[k]; U.uB.value=BASE[k+1]; U.uM.value=BASE[k]===BASE[k+1]?0:m;
@@ -238,19 +293,28 @@ function gl(u,t){
 const read=()=>cl(scrollY/SEG,0,4);
 addEventListener('scroll',()=>{tp=read();wake()},{passive:true});
 let lastInput=performance.now(); const wake=()=>{lastInput=performance.now();dirty=true};
-const point=e=>{ptr.tx=e.clientX/innerWidth*2-1; ptr.ty=-(e.clientY/(canvas.clientHeight||innerHeight)*2-1); ptr.tk=1; wake()};
-addEventListener('pointermove',point,{passive:true}); addEventListener('pointerdown',point,{passive:true});
-addEventListener('touchmove',e=>point(e.touches[0]),{passive:true});
+let lift=0;
+const point=(x,y)=>{clearTimeout(lift); ptr.tx=x/innerWidth*2-1; ptr.ty=-(y/(canvas.clientHeight||innerHeight)*2-1); if(ptr.k<.03){ptr.x=ptr.tx;ptr.y=ptr.ty} ptr.tk=1; wake()};
+const release=ms=>{clearTimeout(lift); lift=setTimeout(()=>{ptr.tk=0;wake()},ms)};
+if(!reduce){
+ const mouse=e=>{if(e.pointerType!=='touch')point(e.clientX,e.clientY)};
+ addEventListener('pointermove',mouse,{passive:true}); addEventListener('pointerdown',mouse,{passive:true});
+ document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')release(0)});
+ const finger=e=>point(e.touches[0].clientX,e.touches[0].clientY);
+ addEventListener('touchstart',finger,{passive:true}); addEventListener('touchmove',finger,{passive:true});
+ addEventListener('touchend',()=>release(450),{passive:true}); addEventListener('touchcancel',()=>release(450),{passive:true});
+}else $('#c2 .hint').hidden=true;
+cta.onclick=()=>scrollTo({top:4*SEG,behavior:reduce?'auto':'smooth'});
 document.querySelectorAll('[data-u]').forEach(a=>a.onclick=e=>{e.preventDefault();scrollTo({top:+a.dataset.u*SEG,behavior:reduce?'auto':'smooth'})});
-size(true); tp=p=read(); if(!R){canvas.style.display='none'}
+size(true); tp=p=read(); const root=document.documentElement; root.classList.remove('static'); if(!R)root.classList.add('nogl');
 if(R){R.compile(scene,cam);}
 let last=0, ft=[], hold=120, st=[];
 function draw(now){ const t=FIX!==null?FIX:(reduce?2:now/1000);
- const u=reduce?Math.round(p):p; dom(reduce?u:p); gl(u,t); }
+ const u=reduce?Math.round(p):p; dom(reduce?u:p); spec(u); gl(u,t); }
 function loop(now){ requestAnimationFrame(loop);
  const dt=Math.min(.05,last?(now-last)/1000:.016), gap=last?now-last:16; last=now;
  p+=cl((tp-p)*(1-Math.exp(-dt*9)),-3.2*dt,3.2*dt); if(Math.abs(tp-p)<3e-4)p=tp;
- ptr.x+=(ptr.tx-ptr.x)*(1-Math.exp(-dt*7)); ptr.y+=(ptr.ty-ptr.y)*(1-Math.exp(-dt*7)); ptr.k+=(ptr.tk-ptr.k)*(1-Math.exp(-dt*4));
+ ptr.x+=(ptr.tx-ptr.x)*(1-Math.exp(-dt*7)); ptr.y+=(ptr.ty-ptr.y)*(1-Math.exp(-dt*7)); ptr.k+=(ptr.tk-ptr.k)*(1-Math.exp(-dt*(ptr.tk?6:2.4)));
  const idle=p===tp&&now-lastInput>2500;
  if(window.__ora.rec){st.push(gap)}
  if(idle&&!dirty){ft.length=0;return}                      // nothing moving: nothing is drawn
@@ -259,11 +323,11 @@ function loop(now){ requestAnimationFrame(loop);
    const nx=STEPS.find(v=>v<dpr-.01); if(m>22&&nx){dpr=nx;size(true);hold=60}}}
  draw(now); }
 window.__ora={ready:true,rec:false,
- settled(){return p===tp&&!dirty},
+ ptrOn(){return ptr.tk}, u(){return +(scrollY/SEG).toFixed(2)}, settled(){return p===tp&&!dirty},
  sweep(ms,a,b){const t0=performance.now();(function s(n){const k=Math.min(1,(n-t0)/ms);scrollTo(0,mixn(a,b,k)*SEG);if(k<1)requestAnimationFrame(s)})(t0)},
  tour(a,b,move,rest){const seq=[];let n=a;while(n!==b){const m=n+Math.sign(b-a);seq.push([n,m]);n=m}let i=0;const go=()=>{if(i>=seq.length)return;const [x,y]=seq[i++];const t0=performance.now();(function s(now){const k=Math.min(1,(now-t0)/move),e=.5-.5*Math.cos(Math.PI*k);scrollTo(0,mixn(x,y,e)*SEG);if(k<1)requestAnimationFrame(s);else setTimeout(go,rest)})(t0)};go()},
  at(u){scrollTo(0,u*SEG);tp=p=u;wake()},
- touch(x,y){point({clientX:x*innerWidth,clientY:y*innerHeight})}, off(){ptr.tk=0;wake()},
+ touch(x,y){point(x*innerWidth,y*innerHeight)}, off(){ptr.tk=0;wake()},
  start(){st=[];this.rec=true}, stop(){this.rec=false;const a=st.slice().sort((x,y)=>x-y),n=a.length;return JSON.stringify({n,mean:+(a.reduce((s,x)=>s+x,0)/n).toFixed(2),p99:+a[Math.floor(.99*(n-1))].toFixed(1),slow:a.filter(x=>x>25).length,max:+a[n-1].toFixed(1),dpr})},
  info(){return JSON.stringify({dpr,calls:R.info.render.calls,tris:R.info.render.triangles,gpu:R.getContext().getParameter(R.getContext().RENDERER)})}};
 requestAnimationFrame(loop);
