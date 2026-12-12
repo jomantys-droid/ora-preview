@@ -1,0 +1,6 @@
+ora.design prototype preview — third-party assets (all free licences):
+- Manrope (SIL OFL 1.1)  [npm @fontsource-variable/manrope 5.3.2]
+- Sora (SIL OFL 1.1)  [npm @fontsource-variable/sora 5.3.1]
+- Instrument Serif (SIL OFL 1.1)  [npm @fontsource/instrument-serif 5.3.1]
+- Geist Mono (SIL OFL 1.1)  [npm @fontsource/geist-mono 5.3.1]
+- three.js (MIT)  [npm three 0.187.0]
