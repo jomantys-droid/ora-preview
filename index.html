@@ -1,24 +1,258 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>ora.design — prototype preview</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ora.design — FOLD homepage, review prototype (not published)</title>
 <style>
 @font-face{font-family:Manrope;src:url(assets/fonts/manrope-latin-wght-normal.woff2);font-weight:200 800}
-@font-face{font-family:GeistMono;src:url(assets/fonts/geist-mono-latin-400-normal.woff2)}
-html,body{margin:0;height:100%;background:#F2F1F4;color:#050409;font-family:Manrope,system-ui,sans-serif}
-main{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:8vh 7vw;box-sizing:border-box;gap:4vh}
-.k{font:12px/1.4 GeistMono,monospace;letter-spacing:.14em;text-transform:uppercase;color:#5B2EE0}
-h1{font-weight:300;font-size:clamp(40px,8vw,112px);line-height:.95;margin:0;letter-spacing:-.02em}
-a{display:flex;justify-content:space-between;align-items:baseline;gap:2rem;padding:2.2vh 0;border-top:1px solid #05040922;color:inherit;text-decoration:none;font-size:clamp(20px,2.6vw,34px);font-weight:300}
-a:last-of-type{border-bottom:1px solid #05040922}
-a span{font:12px GeistMono,monospace;letter-spacing:.12em;text-transform:uppercase;color:#050409aa}
-a:hover,a:focus-visible{color:#5B2EE0;outline:none}
-p{font-size:14px;max-width:46ch;color:#050409bb;margin:0}
+@font-face{font-family:ISerif;src:url(assets/fonts/instrument-serif-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:Mono;src:url(assets/fonts/geist-mono-latin-400-normal.woff2)}
+@font-face{font-family:Manrope;src:url(assets/fonts/manrope-latin-ext-wght-normal.woff2);font-weight:200 800;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:ISerif;src:url(assets/fonts/instrument-serif-latin-ext-400-italic.woff2);font-style:italic;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Mono;src:url(assets/fonts/geist-mono-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF}
+:root{--black:#050409;--off:#F2F1F4;--vio:#7F4DFE;--v3:#B9A2FF;--v7:#5B2EE0;--q:#BDB8CC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--off);font-family:Manrope,sans-serif;font-weight:300}
+#gl{position:fixed;left:0;top:0;width:100%;height:100lvh;display:block}
+.ch{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:74px 24px 96px;will-change:transform,opacity;transform-origin:30% 50%}
+.eb{font:400 12px/1.4 Mono,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--q);margin-bottom:16px}
+h1,h2{font-weight:200;letter-spacing:-.035em;line-height:1.04}
+h1{font-size:11.6vw} h2{font-size:9vw;margin-bottom:22px}
+em{font-family:ISerif,serif;font-style:italic;letter-spacing:-.01em}
+h1 em{display:block;font-size:1.22em;line-height:1} h1 em i{font-style:normal;color:var(--vio)}
+.sub{margin-top:18px;max-width:34ch;font-size:16px;line-height:1.55;color:#cfcbd9}
+#c0{justify-content:flex-end;padding-bottom:128px}
+/* work */
+.cards{display:grid;gap:10px;perspective:1200px}
+.card{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:10px;border:1px solid #2a2440;border-radius:14px;background:rgba(12,9,24,.82)}
+.card svg{width:96px;height:84px;border-radius:8px;background:#0b0816;display:block}
+.card b{display:block;font-weight:600;font-size:16px}
+.card p{font-size:13px;line-height:1.45;color:#cfcbd9}
+.card small{display:block;font:400 10px Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--v3);margin-bottom:4px}
+/* capabilities */
+ul.cap{list-style:none;font-size:17px;line-height:1;display:grid;gap:13px;text-shadow:0 0 12px #050409,0 0 4px #050409}
+ul.cap li span{font:400 11px Mono,monospace;color:var(--v3);margin-right:14px}
+.hint{margin-top:18px;font:400 11px Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--q)}
+/* process: dark type on the pale face of the fold */
+#c3{color:var(--black);justify-content:flex-start;padding-top:19vh}
+#c3 .eb{color:#55506A} #c3 h2 em{color:var(--v7)}
+ol.steps{list-style:none;display:grid;gap:11px}
+ol.steps li{border-top:1px solid #cdc8da;padding-top:8px;font-size:13px;line-height:1.4;color:#2c2838;display:grid;grid-template-columns:28px 1fr}
+ol.steps li span{font:400 11px Mono,monospace;color:var(--v7);padding-top:3px} ol.steps b{font-weight:700;color:var(--black);display:block;font-size:15px}
+.acc{margin-top:14px;font-size:12px;line-height:1.5;color:#55506A;max-width:52ch}
+/* enquiry */
+#c4{justify-content:center;align-items:center;text-align:center;padding-bottom:110px}
+#c4 h2{font-size:11vw;max-width:12ch}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--vio);color:#fff;font:400 13px Mono,monospace;letter-spacing:.14em;text-transform:uppercase;padding:19px 30px;text-align:center}
+footer span{display:block}
+footer{position:absolute;left:24px;right:24px;bottom:18px;font:400 10px/2 Mono,monospace;letter-spacing:.1em;color:#9D98AD;text-transform:uppercase}
+/* chrome */
+#lip{position:fixed;left:-5%;bottom:0;width:110%;height:26vh;pointer-events:none;will-change:transform}
+nav{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;z-index:5}
+nav svg{height:24px;width:auto;display:block}
+nav .links{display:none} nav .menu{font:400 12px Mono,monospace;letter-spacing:.16em;text-transform:uppercase}
+#cta{position:fixed;left:24px;right:24px;bottom:22px;z-index:4;will-change:transform}
+#spacer{width:1px}
+@media (min-width:700px){
+ .ch{padding:110px 6vw 90px;justify-content:center}
+ h1{font-size:min(6vw,11vh)} h2{font-size:min(4.2vw,8vh);max-width:16ch;margin-bottom:3.6vh}
+ .sub{font-size:clamp(16px,1.2vw,21px)}
+ #c0{justify-content:flex-end;padding-bottom:13vh}
+ .cards{grid-template-columns:repeat(3,1fr);gap:2vw;max-width:1500px}
+ .card{display:block;padding:14px}
+ .card svg{width:100%;height:min(30vh,19vw);margin-bottom:16px}
+ .card:nth-child(1){transform:rotateY(7deg)} .card:nth-child(3){transform:rotateY(-7deg)}
+ .card b{font-size:20px} .card p{font-size:15px}
+ ul.cap{grid-template-columns:auto auto;justify-content:start;column-gap:4vw;row-gap:2.6vh;font-size:clamp(17px,1.5vw,26px)}
+ #c3{padding-top:25vh} ol.steps li{min-height:19vh}
+ ol.steps{grid-template-columns:repeat(6,1fr);gap:1.4vw}
+ ol.steps li{display:block;border-top:2px solid #cdc8da;padding-top:16px;font-size:14px} ol.steps b{font-size:19px;margin:8px 0}
+ .acc{font-size:15px;margin-top:6vh}
+ #c4 h2{font-size:min(6vw,12vh);max-width:14ch}
+ footer{left:6vw;right:6vw;display:flex;justify-content:space-between}
+ nav{padding:30px 4vw} nav svg{height:34px}
+ nav .menu{display:none} nav .links{display:flex;gap:2.4vw;font:400 13px Mono,monospace;letter-spacing:.16em;text-transform:uppercase}
+ nav a{color:#d8d4e2;text-decoration:none}
+ #cta{left:auto;right:4vw;bottom:5vh}
+ #lip{height:24vh}
+}
 </style>
+<canvas id="gl"></canvas>
+
 <main>
-<div class="k">ora. — prototype preview · not the final website</div>
-<h1>Two hero prototypes.</h1>
-<nav>
-<a href="B.html">HORIZON <span>approved direction · hero</span></a>
-<a href="A.html">FOLD <span>signature surface · enquiry moment</span></a>
-</nav>
-<p>Design prototypes for review only. Images are placeholders, copy is draft, nothing here is a live service.</p>
+<section class="ch" id="c0"><p class="eb">Digital creative studio</p>
+ <h1>Digital experiences.<em>beyond ordinary<i>.</i></em></h1>
+ <p class="sub">Websites, 3D, motion and brand, made as one experience.</p></section>
+
+<section class="ch" id="c1"><p class="eb">Work and studies · our own, labelled</p>
+ <h2>Selected <em>experiments</em></h2>
+ <div class="cards">
+  <article class="card"><svg viewBox="0 0 96 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M70-4C30 14 16 50 52 88H100V-4Z" fill="#140c2e" stroke="#7F4DFE" stroke-width="2"/><path d="M0 70Q30 52 96 72" fill="none" stroke="#4520B0"/></svg><div><small>Study</small><b>One surface</b><p>The fold you are scrolling through.</p></div></article>
+  <article class="card"><svg viewBox="0 0 96 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#7F4DFE"><ellipse cx="58" cy="38" rx="6" ry="4"/><ellipse cx="57" cy="39" rx="15" ry="11"/><path d="M24 40C28 14 78 12 86 36S66 70 46 64 21 56 24 40Z"/><path d="M10 44C12 2 94-2 96 34S74 84 42 78 9 66 10 44Z"/><path d="M-2 50C-6-8 108-20 108 34S80 98 38 92-1 76-2 50Z"/></svg><div><small>Experiment · to be built</small><b>Violet Contour</b><p>Lines that part around your finger.</p></div></article>
+  <article class="card"><svg viewBox="0 0 96 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><text x="48" y="55" text-anchor="middle" fill="#F2F1F4" font-family="Manrope" font-weight="200" font-size="40">ąčė</text><path d="M8 66H88" stroke="#7F4DFE"/></svg><div><small>Study · to be built</small><b>Lithuanian, large</b><p>Our letters at display size.</p></div></article>
+ </div></section>
+
+<section class="ch" id="c2"><p class="eb">Capabilities</p><h2>What we <em>create</em></h2>
+ <ul class="cap"><li><span>01</span>Premium websites</li><li><span>02</span>E-commerce experiences</li><li><span>03</span>Landing pages</li><li><span>04</span>Interactive 3D experiences</li><li><span>05</span>Architectural visualisation</li><li><span>06</span>Motion design</li><li><span>07</span>AI-powered advertising</li><li><span>08</span>Product visuals</li><li><span>09</span>Brand identity</li></ul>
+ <p class="hint">Touch or point: the lines part</p></section>
+
+<section class="ch" id="c3"><p class="eb">Process</p><h2>Human vision, <em>AI-powered execution.</em></h2>
+ <ol class="steps"><li><span>01</span><div><b>Discover</b>Research the business, find the opportunities.</div></li><li><span>02</span><div><b>Strategise</b>Direction, structure, goals, concept.</div></li><li><span>03</span><div><b>Design</b>Visual systems and interactions.</div></li><li><span>04</span><div><b>Create</b>AI-assisted workflows speed up production.</div></li><li><span>05</span><div><b>Refine</b>Human direction, quality checks, testing.</div></li><li><span>06</span><div><b>Deliver</b>Implementation, launch, support.</div></li></ol>
+ <p class="acc">Creative direction, final approval, client communication and accountability stay with the founder.</p></section>
+
+<section class="ch" id="c4"><p class="eb">Enquiries</p><h2>Tell us what it should <em>feel like.</em></h2>
+ <button class="btn" type="button">Start an enquiry</button>
+ <p class="hint">This form is not active yet.</p>
+ <footer><span>[Legal name] · [Registration no.]</span> <span>Privacy · EN · LT</span></footer></section>
 </main>
+
+<svg id="lip" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+ <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120a2a" stop-opacity=".96"/><stop offset="1" stop-color="#050409"/></linearGradient></defs>
+ <path d="M0 150C200 90 330 180 540 165S840 70 1000 110V200H0Z" fill="url(#lg)"/>
+ <g fill="none" stroke="#7F4DFE" vector-effect="non-scaling-stroke"><path d="M0 150C200 90 330 180 540 165S840 70 1000 110" stroke-width="14" stroke-opacity=".07" vector-effect="non-scaling-stroke"/><path d="M0 150C200 90 330 180 540 165S840 70 1000 110" stroke-width="5" stroke-opacity=".16" vector-effect="non-scaling-stroke"/><path d="M0 150C200 90 330 180 540 165S840 70 1000 110" stroke-width="1.2" stroke-opacity=".8" vector-effect="non-scaling-stroke"/></g>
+</svg>
+<nav><svg viewBox="-6 -6 640 172" role="img" aria-label="ora."><image href="assets/logo/ora-letters.png" x="-2.10" y="-3.00" width="563.94" height="165.93"/><image href="assets/logo/ora-dot.png" x="578.64" y="111.47" width="51.46" height="51.46"/></svg>
+ <div class="links"><a href="#" data-u="1">Work</a><a href="#" data-u="2">Services</a><a href="#" data-u="3">Studio</a><a href="#" data-u="4">Contact</a></div><div class="menu">Menu</div></nav>
+<button class="btn" id="cta" type="button">Start an enquiry</button>
+<div id="spacer"></div>
+
+<script type="importmap">{"imports":{"three":"./assets/js/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const Q=new URLSearchParams(location.search), $=s=>document.querySelector(s);
+const reduce=Q.has('reduce')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone=innerWidth<700, FIX=Q.has('t')?+Q.get('t'):null;
+const canvas=$('#gl');
+let R=null; try{R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){}
+const cap=+(Q.get('dpr')||(phone?1.5:1.75)); let dpr=Math.min(devicePixelRatio,cap);
+const STEPS=[1.75,1.5,1.25,1];
+/* one surface, one draw call. Shape work is in the vertex shader; the fragment shader only lights it. */
+const common=`uniform float uT,uM,uLv,uPtrK,uRest; uniform vec2 uE,uPtr; uniform int uA,uB; uniform float uPh;`;
+const vert=common+`
+varying vec2 vQ; varying vec3 vW,vN; varying float vD,vS,vL,vH,vC,vP;
+float sig(float d){return 1./(1.+exp(clamp(d/.34,-30.,30.)));}
+/* x: signed distance to the fold edge, y: lift, z: terrain height */
+vec3 st(int k,vec2 q){ float W=uE.x,H=uE.y;
+ if(k==0){ vec2 c=mix(vec2(.80*W,.86*H),vec2(1.35*W,.50*H),uPh); float r=mix(1.95*H,.78*H,uPh);
+   float d=length(q-c)-r+.3*sin(q.x*.35+uT*.15);
+   float low=q.y-(-.80*H+.9*sin(q.x*.32+uT*.12)+.04*q.x);
+   return vec3(min(d,low+.4),4.0,0.); }
+ if(k==1){ float gap=mix(.90,1.00,uPh)*W*(1.+.13*cos(q.y/H*2.6+.5));
+   float d=gap-abs(q.x-.5*sin(q.y*.28+uT*.1)); return vec3(d,3.6,0.); }
+ if(k==2){ vec2 a=q-vec2(.55*W,mix(.05,.45,uPh)*H), b=q-vec2(-.15*W,-.85*H), c=q-vec2(1.0*W,-.55*H);
+   float r=mix(.36,.40,uPh)*H;
+   float t=2.3*exp(-dot(a,a)/(r*r))+1.5*exp(-dot(b,b)/(r*r*1.4))+1.2*exp(-dot(c,c)/(r*r*.7))
+     +.22*sin(q.x*.7+uT*.2)*sin(q.y*.6-uT*.15);
+   return vec3(7.,3.6,t); }
+ float r=1.6*W+5.; float d=length(q-vec2(0.,-mix(.50,.58,uPh)*H-r))-r+.16*sin(q.x*.6+uT*.2);
+ return vec3(d,3.8,0.); }
+float wave(vec2 q){ return q.y-(uLv+.34*sin(q.x*.45+.6+uT*.12)+.02*q.x); }
+float hgt(vec2 q,out float d,out float s,out float l,out float terr){
+ vec3 v=st(uA,q); if(uM>0.) v=mix(v,st(uB,q),uM);
+ d=v.x; s=sig(d); terr=v.z;
+ if(uPtrK>0.&&terr!=0.){ vec2 pq=q-uPtr; vec2 wq=uPtr+pq*(1.-uPtrK*.9*exp(-dot(pq,pq)/9.)); terr=mix(st(uA,wq).z,st(uB,wq).z,uM); }   // the lines part around the pointer
+ float h=s*v.y+terr+.22*sin(q.x*.5+q.y*.4+uT*.25)*s;
+ float wd=wave(q); l=sig(wd);
+ return mix(h,3.6+.16*sin(q.x*.55+q.y*.22)+.07*sin(q.y*.9-q.x*.3),l); }
+void main(){ vec3 p=position; vQ=p.xy; float d,s,l,t,a,b,c,e; const float E=.07;
+ float h=hgt(p.xy,d,s,l,t);
+ float hx=hgt(p.xy+vec2(E,0.),a,b,c,e)-hgt(p.xy-vec2(E,0.),a,b,c,e);
+ float hy=hgt(p.xy+vec2(0.,E),a,b,c,e)-hgt(p.xy-vec2(0.,E),a,b,c,e);
+ vN=vec3(-hx/(2.*E),-hy/(2.*E),1.); vD=d; vS=s; vL=l; vH=t; vC=clamp(t/1.1,0.,1.); vec2 pp=p.xy-uPtr; vP=1.-uPtrK*exp(-dot(pp,pp)/3.2);
+ p.z+=h; vec4 w=modelMatrix*vec4(p,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w;}`;
+const frag=common+`
+varying vec2 vQ; varying vec3 vW,vN; varying float vD,vS,vL,vH,vC,vP;
+float sig(float d){return 1./(1.+exp(clamp(d/.34,-30.,30.)));}
+void main(){
+ vec3 N=normalize(vN), V=normalize(cameraPosition-vW); if(dot(N,V)<0.)N=-N;
+ float nv=clamp(dot(N,V),0.,1.), fr=1.-nv;
+ vec3 L=normalize(vec3(-.55,.65,.52)); float df=max(dot(N,L),0.), sp=pow(max(dot(reflect(-L,N),V),0.),24.);
+ vec3 vio=vec3(.498,.302,.996);
+ vec3 col=vec3(.0196,.0157,.0353)+vec3(.075,.052,.16)*df*df*vS+vio*sp*.22*vS;
+ col+=vio*pow(fr,3.6)*1.25*smoothstep(.02,.35,vS)+vec3(.86,.80,1.)*pow(fr,14.)*.85*vS;
+ col+=vio*(.20*exp(-abs(vD)*1.5)+.07*exp(-abs(vD)*.38));                 // soft glow along the edge, no bloom pass
+ float k=vH*4.2, g=abs(fract(k-.5)-.5)/max(fwidth(k),1e-4);              // Violet Contour: isolines of this same surface
+ float line=(1.-smoothstep(0.,1.35,g))*smoothstep(.06,.45,vH)*(1.-vS);
+ col+=mix(vio*.85,vec3(.73,.64,1.),vC*vC)*line*vP*mix(.9,.68,uPh);
+ float face=smoothstep(.40,.62,vL);                                       // pale face of the fold
+ vec3 pale=vec3(.949,.945,.957)-vec3(.09,.095,.055)*(1.-df/L.z*.72)*.55-vec3(.16,.2,.02)*pow(fr,3.)*.6;
+ pale=clamp(pale,0.,.957);
+ float k2=(vQ.y+1.3*sin(vQ.x*.33+.7)+.6*sin(vQ.x*.9-vQ.y*.4))*1.5, g2=abs(fract(k2-.5)-.5)/max(fwidth(k2),1e-4);
+ float low=smoothstep(.12,.55,-vQ.y/uE.y);
+ pale=mix(pale,vec3(.80,.755,.965),(1.-smoothstep(0.,1.3,g2))*low*.75);
+ col=mix(col,pale,face);
+ float wd=vQ.y-(uLv+.34*sin(vQ.x*.45+.6+uT*.12)+.02*vQ.x);
+ col+=vio*(exp(-abs(wd)*2.6)*.55)*(1.-face*.7);
+ col+=vec3(.66,.52,1.)*(1.-smoothstep(0.,1.6,abs(vD)/max(fwidth(vD),1e-4)))*uRest*.85;
+ col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.*1.6;   // dither: no banding in the glow
+ gl_FragColor=vec4(col,1.);}`;
+const U={uT:{value:0},uM:{value:0},uLv:{value:-20},uPtrK:{value:0},uRest:{value:0},uE:{value:new THREE.Vector2()},uPtr:{value:new THREE.Vector2()},uA:{value:0},uB:{value:1},uPh:{value:phone?1:0}};
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(phone?44:32,1,.1,100);
+const seg=phone?[150,250]:[280,170]; const mesh=new THREE.Mesh(new THREE.PlaneGeometry(phone?22:46,phone?30:26,seg[0],seg[1]),new THREE.ShaderMaterial({uniforms:U,vertexShader:vert,fragmentShader:frag}));
+mesh.position.z=-6; scene.add(mesh);
+/* camera per chapter: x, y, z, lookY */
+const CAM=phone?[[.5,0,15,0],[0,.2,14.2,0],[0,-3.2,14,-.4],[0,0,15,0],[0,1.0,15,.3]]
+               :[[1.5,0,15,0],[0,.2,13.8,0],[-1.0,-4.2,13.4,-.5],[0,0,15,0],[0,1.3,14.6,.4]];
+const BASE=[0,1,2,3,3];
+const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(), hit=new THREE.Vector3(), plane=new THREE.Plane(new THREE.Vector3(0,0,1),5);
+const cl=(x,a,b)=>Math.min(b,Math.max(a,x)), sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)}, mixn=(a,b,t)=>a+(b-a)*t;
+let W=0,H=0,vw=0,vh=0,SEG=1;
+function size(force){ const w=innerWidth,h=canvas.clientHeight||innerHeight; if(!force&&w===vw&&h===vh)return; vw=w;vh=h;
+ SEG=innerHeight*(phone?1.55:1.8); $('#spacer').style.height=(4*SEG+innerHeight)+'px';
+ H=21*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)); W=H*w/h; U.uE.value.set(W,H);
+ cam.aspect=w/h; cam.updateProjectionMatrix(); if(R){R.setPixelRatio(dpr); R.setSize(w,h,false);} }
+addEventListener('resize',()=>{size(false);dirty=true});
+const ch=[0,1,2,3,4].map(i=>$('#c'+i)), lip=$('#lip'), cta=$('#cta');
+let p=0,tp=0,dirty=true,ptr={x:0,y:0,k:0,tx:0,ty:0,tk:0};
+const vis=(i,u)=>{ const IN=[[-2,-1],[.66,.94],[1.66,1.94],[2.86,3.02],[3.72,3.96]][i], OUT=[[.40,.64],[1.42,1.66],[2.36,2.54],[3.36,3.48],[9,10]][i];
+ return {in:sm(IN[0],IN[1],u), out:sm(OUT[0],OUT[1],u)}; };
+function dom(u){
+ ch.forEach((c,i)=>{const v=vis(i,u), o=v.in*(1-v.out), e=c.style;
+  e.opacity=o.toFixed(3); e.visibility=o<.004?'hidden':'visible';
+  const y=reduce?0:(1-v.in)*46-v.out*60, s=reduce?1:1-.07*(1-v.in)+.08*v.out;
+  e.transform=`translate3d(0,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`; e.pointerEvents=o>.6?'auto':'none';});
+ const down=sm(.3,.7,u);   // foreground fold leaves the frame after the hero
+ lip.style.transform=`translate3d(${(-u*1.2).toFixed(2)}%,${(down*105).toFixed(1)}%,0)`;
+ cta.style.transform=`translate3d(0,${(sm(3.55,3.9,u)*180).toFixed(1)}px,0)`; cta.style.visibility=u>3.9?'hidden':'visible';
+}
+function gl(u,t){
+ if(!R)return; const k=Math.min(3,Math.floor(u)), f=u-k, m=sm(.35,.97,f);
+ U.uA.value=BASE[k]; U.uB.value=BASE[k+1]; U.uM.value=BASE[k]===BASE[k+1]?0:m;
+ const down=-1.45*H, up=.60*H;
+ U.uLv.value= u<2.34?-60 : u<2.98?mixn(down,up,sm(2.34,2.98,u)) : u<3.40?up : u<3.98?mixn(up,down,sm(3.40,3.98,u)) : -60;
+ const a=CAM[k], b=CAM[k+1], c=[0,1,2,3].map(i=>mixn(a[i],b[i],m));
+ cam.position.set(c[0],c[1],c[2]); cam.lookAt(c[0]*.2,c[3],-4);
+ const on=1-Math.min(1,Math.abs(u-2)*2.2);       // the contour answers the pointer only in its own chapter
+ cam.updateMatrixWorld(); ray.setFromCamera(ndc.set(ptr.x,ptr.y),cam); if(ray.ray.intersectPlane(plane,hit)) U.uPtr.value.set(hit.x,hit.y); U.uPtrK.value=ptr.k*Math.max(0,on);
+ U.uRest.value=sm(3.5,3.95,u); U.uT.value=t; R.render(scene,cam);
+}
+const read=()=>cl(scrollY/SEG,0,4);
+addEventListener('scroll',()=>{tp=read();wake()},{passive:true});
+let lastInput=performance.now(); const wake=()=>{lastInput=performance.now();dirty=true};
+const point=e=>{ptr.tx=e.clientX/innerWidth*2-1; ptr.ty=-(e.clientY/innerHeight*2-1); ptr.tk=1; wake()};
+addEventListener('pointermove',point,{passive:true}); addEventListener('pointerdown',point,{passive:true});
+addEventListener('touchmove',e=>point(e.touches[0]),{passive:true});
+document.querySelectorAll('[data-u]').forEach(a=>a.onclick=e=>{e.preventDefault();scrollTo({top:+a.dataset.u*SEG,behavior:reduce?'auto':'smooth'})});
+size(true); tp=p=read(); if(!R){canvas.style.display='none'}
+if(R){R.compile(scene,cam);}
+let last=0, ft=[], hold=120, st=[];
+function draw(now){ const t=FIX!==null?FIX:(reduce?2:now/1000);
+ const u=reduce?Math.round(p):p; dom(reduce?u:p); gl(u,t); }
+function loop(now){ requestAnimationFrame(loop);
+ const dt=Math.min(.05,last?(now-last)/1000:.016), gap=last?now-last:16; last=now;
+ p+=cl((tp-p)*(1-Math.exp(-dt*9)),-3.2*dt,3.2*dt); if(Math.abs(tp-p)<3e-4)p=tp;
+ ptr.x+=(ptr.tx-ptr.x)*(1-Math.exp(-dt*7)); ptr.y+=(ptr.ty-ptr.y)*(1-Math.exp(-dt*7)); ptr.k+=(ptr.tk-ptr.k)*(1-Math.exp(-dt*4));
+ const idle=p===tp&&now-lastInput>2500;
+ if(window.__ora.rec){st.push(gap)}
+ if(idle&&!dirty){ft.length=0;return}                      // nothing moving: nothing is drawn
+ if(reduce&&!dirty&&p===tp)return; dirty=false;
+ if(hold>0)hold--; else if(FIX===null&&!Q.has('dpr')){ft.push(gap); if(ft.length>=45){const m=ft.reduce((a,b)=>a+b)/ft.length; ft=[];
+   const nx=STEPS.find(v=>v<dpr-.01); if(m>22&&nx){dpr=nx;size(true);vw=innerWidth;hold=60}}}
+ draw(now); }
+window.__ora={ready:true,rec:false,
+ sweep(ms,a,b){const t0=performance.now();(function s(n){const k=Math.min(1,(n-t0)/ms);scrollTo(0,mixn(a,b,k)*SEG);if(k<1)requestAnimationFrame(s)})(t0)},
+ tour(a,b,move,rest){const seq=[];let n=a;while(n!==b){const m=n+Math.sign(b-a);seq.push([n,m]);n=m}let i=0;const go=()=>{if(i>=seq.length)return;const [x,y]=seq[i++];const t0=performance.now();(function s(now){const k=Math.min(1,(now-t0)/move),e=.5-.5*Math.cos(Math.PI*k);scrollTo(0,mixn(x,y,e)*SEG);if(k<1)requestAnimationFrame(s);else setTimeout(go,rest)})(t0)};go()},
+ at(u){scrollTo(0,u*SEG);tp=p=u;wake()},
+ touch(x,y){point({clientX:x*innerWidth,clientY:y*innerHeight})}, off(){ptr.tk=0;wake()},
+ start(){st=[];this.rec=true}, stop(){this.rec=false;const a=st.slice().sort((x,y)=>x-y),n=a.length;return JSON.stringify({n,mean:+(a.reduce((s,x)=>s+x,0)/n).toFixed(2),p99:+a[Math.floor(.99*(n-1))].toFixed(1),slow:a.filter(x=>x>25).length,max:+a[n-1].toFixed(1),dpr})},
+ info(){return JSON.stringify({dpr,calls:R.info.render.calls,tris:R.info.render.triangles,gpu:R.getContext().getParameter(R.getContext().RENDERER)})}};
+requestAnimationFrame(loop);
+</script></html>
