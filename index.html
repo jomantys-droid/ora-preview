@@ -1,18 +1,20 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="dark">
 <title>ora.design — FOLD homepage, review prototype (not published)</title>
 <style>
-@font-face{font-family:Manrope;src:url(assets/fonts/manrope-latin-wght-normal.woff2);font-weight:200 800}
-@font-face{font-family:ISerif;src:url(assets/fonts/instrument-serif-latin-400-italic.woff2);font-style:italic}
-@font-face{font-family:Mono;src:url(assets/fonts/geist-mono-latin-400-normal.woff2)}
-@font-face{font-family:Manrope;src:url(assets/fonts/manrope-latin-ext-wght-normal.woff2);font-weight:200 800;unicode-range:U+0100-024F,U+1E00-1EFF}
-@font-face{font-family:ISerif;src:url(assets/fonts/instrument-serif-latin-ext-400-italic.woff2);font-style:italic;unicode-range:U+0100-024F,U+1E00-1EFF}
-@font-face{font-family:Mono;src:url(assets/fonts/geist-mono-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Manrope;src:url(./assets/fonts/manrope-latin-wght-normal.woff2);font-weight:200 800}
+@font-face{font-family:ISerif;src:url(./assets/fonts/instrument-serif-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:Mono;src:url(./assets/fonts/geist-mono-latin-400-normal.woff2)}
+@font-face{font-family:Manrope;src:url(./assets/fonts/manrope-latin-ext-wght-normal.woff2);font-weight:200 800;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:ISerif;src:url(./assets/fonts/instrument-serif-latin-ext-400-italic.woff2);font-style:italic;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Mono;src:url(./assets/fonts/geist-mono-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF}
 :root{--black:#050409;--off:#F2F1F4;--vio:#7F4DFE;--v3:#B9A2FF;--v7:#5B2EE0;--q:#BDB8CC}
 *{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--black)}
 body{background:var(--black);color:var(--off);font-family:Manrope,sans-serif;font-weight:300}
-#gl{position:fixed;left:0;top:0;width:100%;height:100lvh;display:block}
-.ch{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:74px 24px 96px;will-change:transform,opacity;transform-origin:30% 50%}
+/* phone toolbars: nothing on screen is anchored to the moving bottom edge. --sh/--lh = small/large viewport, held by the script */
+#gl{position:fixed;left:0;top:0;width:100%;height:var(--lh,100lvh);display:block}
+.ch{position:fixed;left:0;right:0;top:0;height:var(--sh,100svh);display:flex;flex-direction:column;justify-content:center;padding:74px 24px 96px;will-change:transform,opacity;transform-origin:30% 50%}
 .eb{font:400 12px/1.4 Mono,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--q);margin-bottom:16px}
 h1,h2{font-weight:200;letter-spacing:-.035em;line-height:1.04}
 h1{font-size:11.6vw} h2{font-size:9vw;margin-bottom:22px}
@@ -20,6 +22,7 @@ em{font-family:ISerif,serif;font-style:italic;letter-spacing:-.01em}
 h1 em{display:block;font-size:1.22em;line-height:1} h1 em i{font-style:normal;color:var(--vio)}
 .sub{margin-top:18px;max-width:34ch;font-size:16px;line-height:1.55;color:#cfcbd9}
 #c0{justify-content:flex-end;padding-bottom:128px}
+#c1,#c2,#c3,#c4{visibility:hidden;opacity:0}   /* before the script runs only the hero shows */
 /* work */
 .cards{display:grid;gap:10px;perspective:1200px}
 .card{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:10px;border:1px solid #2a2440;border-radius:14px;background:rgba(12,9,24,.82)}
@@ -32,12 +35,12 @@ ul.cap{list-style:none;font-size:17px;line-height:1;display:grid;gap:13px;text-s
 ul.cap li span{font:400 11px Mono,monospace;color:var(--v3);margin-right:14px}
 .hint{margin-top:18px;font:400 11px Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--q)}
 /* process: dark type on the pale face of the fold */
-#c3{color:var(--black);justify-content:flex-start;padding-top:19vh}
+#c3{color:var(--black);justify-content:flex-start;padding-top:calc(var(--sh,100svh)*.19)}
 #c3 .eb{color:#55506A} #c3 h2 em{color:var(--v7)}
-ol.steps{list-style:none;display:grid;gap:11px}
-ol.steps li{border-top:1px solid #cdc8da;padding-top:8px;font-size:13px;line-height:1.4;color:#2c2838;display:grid;grid-template-columns:28px 1fr}
+ol.steps{list-style:none;display:grid;gap:7px}
+ol.steps li{border-top:1px solid #cdc8da;padding-top:6px;font-size:13px;line-height:1.4;color:#2c2838;display:grid;grid-template-columns:28px 1fr}
 ol.steps li span{font:400 11px Mono,monospace;color:var(--v7);padding-top:3px} ol.steps b{font-weight:700;color:var(--black);display:block;font-size:15px}
-.acc{margin-top:14px;font-size:12px;line-height:1.5;color:#55506A;max-width:52ch}
+.acc{margin-top:10px;font-size:12px;line-height:1.5;color:#55506A;max-width:52ch}
 /* enquiry */
 #c4{justify-content:center;align-items:center;text-align:center;padding-bottom:110px}
 #c4 h2{font-size:11vw;max-width:12ch}
@@ -45,11 +48,11 @@ ol.steps li span{font:400 11px Mono,monospace;color:var(--v7);padding-top:3px} o
 footer span{display:block}
 footer{position:absolute;left:24px;right:24px;bottom:18px;font:400 10px/2 Mono,monospace;letter-spacing:.1em;color:#9D98AD;text-transform:uppercase}
 /* chrome */
-#lip{position:fixed;left:-5%;bottom:0;width:110%;height:26vh;pointer-events:none;will-change:transform}
+#lip{position:fixed;left:-5%;top:calc(var(--sh,100svh)*.74);width:110%;height:calc(var(--sh,100svh)*.26);overflow:visible;pointer-events:none;will-change:transform}
 nav{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;z-index:5}
 nav svg{height:24px;width:auto;display:block}
 nav .links{display:none} nav .menu{font:400 12px Mono,monospace;letter-spacing:.16em;text-transform:uppercase}
-#cta{position:fixed;left:24px;right:24px;bottom:22px;z-index:4;will-change:transform}
+#cta{position:fixed;left:24px;right:24px;top:calc(var(--sh,100svh) - 22px);translate:0 -100%;z-index:4;will-change:transform}
 #spacer{width:1px}
 @media (min-width:700px){
  .ch{padding:110px 6vw 90px;justify-content:center}
@@ -71,8 +74,8 @@ nav .links{display:none} nav .menu{font:400 12px Mono,monospace;letter-spacing:.
  nav{padding:30px 4vw} nav svg{height:34px}
  nav .menu{display:none} nav .links{display:flex;gap:2.4vw;font:400 13px Mono,monospace;letter-spacing:.16em;text-transform:uppercase}
  nav a{color:#d8d4e2;text-decoration:none}
- #cta{left:auto;right:4vw;bottom:5vh}
- #lip{height:24vh}
+ #cta{left:auto;right:4vw;top:auto;bottom:5vh;translate:none}
+ #lip{top:calc(var(--sh,100svh)*.76);height:calc(var(--sh,100svh)*.24)}
 }
 </style>
 <canvas id="gl"></canvas>
@@ -103,13 +106,14 @@ nav .links{display:none} nav .menu{font:400 12px Mono,monospace;letter-spacing:.
  <p class="hint">This form is not active yet.</p>
  <footer><span>[Legal name] · [Registration no.]</span> <span>Privacy · EN · LT</span></footer></section>
 </main>
+<noscript><style>.ch{position:static;height:auto;min-height:60vh;visibility:visible!important;opacity:1!important}#c3{background:var(--off)}#c4 footer{position:static;margin-top:40px}#lip,#cta,#gl{display:none}</style></noscript>
 
 <svg id="lip" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
- <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120a2a" stop-opacity=".96"/><stop offset="1" stop-color="#050409"/></linearGradient></defs>
- <path d="M0 150C200 90 330 180 540 165S840 70 1000 110V200H0Z" fill="url(#lg)"/>
+ <defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="75" x2="0" y2="200"><stop offset="0" stop-color="#120a2a" stop-opacity=".96"/><stop offset="1" stop-color="#050409"/></linearGradient></defs>
+ <path d="M0 150C200 90 330 180 540 165S840 70 1000 110V420H0Z" fill="url(#lg)"/>
  <g fill="none" stroke="#7F4DFE" vector-effect="non-scaling-stroke"><path d="M0 150C200 90 330 180 540 165S840 70 1000 110" stroke-width="14" stroke-opacity=".07" vector-effect="non-scaling-stroke"/><path d="M0 150C200 90 330 180 540 165S840 70 1000 110" stroke-width="5" stroke-opacity=".16" vector-effect="non-scaling-stroke"/><path d="M0 150C200 90 330 180 540 165S840 70 1000 110" stroke-width="1.2" stroke-opacity=".8" vector-effect="non-scaling-stroke"/></g>
 </svg>
-<nav><svg viewBox="-6 -6 640 172" role="img" aria-label="ora."><image href="assets/logo/ora-letters.png" x="-2.10" y="-3.00" width="563.94" height="165.93"/><image href="assets/logo/ora-dot.png" x="578.64" y="111.47" width="51.46" height="51.46"/></svg>
+<nav><svg viewBox="-6 -6 640 172" role="img" aria-label="ora."><image href="./assets/logo/ora-letters.png" x="-2.10" y="-3.00" width="563.94" height="165.93"/><image href="./assets/logo/ora-dot.png" x="578.64" y="111.47" width="51.46" height="51.46"/></svg>
  <div class="links"><a href="#" data-u="1">Work</a><a href="#" data-u="2">Services</a><a href="#" data-u="3">Studio</a><a href="#" data-u="4">Contact</a></div><div class="menu">Menu</div></nav>
 <button class="btn" id="cta" type="button">Start an enquiry</button>
 <div id="spacer"></div>
@@ -194,27 +198,34 @@ const CAM=phone?[[.5,0,15,0],[0,.2,14.2,0],[0,-3.2,14,-.4],[0,0,15,0],[0,1.0,15,
 const BASE=[0,1,2,3,3];
 const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(), hit=new THREE.Vector3(), plane=new THREE.Plane(new THREE.Vector3(0,0,1),5);
 const cl=(x,a,b)=>Math.min(b,Math.max(a,x)), sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)}, mixn=(a,b,t)=>a+(b-a)*t;
-let W=0,H=0,vw=0,vh=0,SEG=1;
-function size(force){ const w=innerWidth,h=canvas.clientHeight||innerHeight; if(!force&&w===vw&&h===vh)return; vw=w;vh=h;
- SEG=innerHeight*(phone?1.55:1.8); $('#spacer').style.height=(4*SEG+innerHeight)+'px';
+let W=0,H=0,SEG=1,lockW=0,lockH=0,SH=0,LH=0;
+const coarse=matchMedia('(pointer:coarse)').matches;
+function probe(unit){const d=document.createElement('div'); d.style.cssText='position:fixed;top:0;width:0;visibility:hidden;height:100'+unit; document.body.appendChild(d); const v=d.offsetHeight; d.remove(); return v}
+/* on touch screens a toolbar collapsing is not a new layout: keep the heights until the width changes (rotation) */
+function measure(){ const w=innerWidth,h=innerHeight; if(coarse&&w===lockW&&Math.abs(h-lockH)<180)return false; lockW=w; lockH=h; SH=probe('svh')||h; LH=probe('lvh')||h;
+ const d=document.documentElement.style; d.setProperty('--sh',SH+'px'); d.setProperty('--lh',LH+'px'); return true }
+function size(force){ if(!measure()&&!force)return; const w=innerWidth,h=canvas.clientHeight||innerHeight;
+ SEG=SH*(phone?1.1:1.8); $('#spacer').style.height=(4*SEG+LH)+'px';
  H=21*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)); W=H*w/h; U.uE.value.set(W,H);
  cam.aspect=w/h; cam.updateProjectionMatrix(); if(R){R.setPixelRatio(dpr); R.setSize(w,h,false);} }
-addEventListener('resize',()=>{size(false);dirty=true});
+addEventListener('resize',()=>{const turned=innerWidth!==lockW; size(false); dirty=true;
+ if(turned)setTimeout(()=>{lockW=0;size(false);dirty=true},350)});   // rotation: viewport units can lag the event
 const ch=[0,1,2,3,4].map(i=>$('#c'+i)), lip=$('#lip'), cta=$('#cta');
 let p=0,tp=0,dirty=true,ptr={x:0,y:0,k:0,tx:0,ty:0,tk:0};
-const vis=(i,u)=>{ const IN=[[-2,-1],[.66,.94],[1.66,1.94],[2.86,3.02],[3.72,3.96]][i], OUT=[[.40,.64],[1.42,1.66],[2.36,2.54],[3.36,3.48],[9,10]][i];
+const vis=(i,u)=>{ const IN=[[-2,-1],[.48,.86],[1.66,1.94],[2.86,3.02],[3.72,3.96]][i], OUT=[[.14,.56],[1.42,1.66],[2.36,2.54],[3.36,3.48],[9,10]][i];
  return {in:sm(IN[0],IN[1],u), out:sm(OUT[0],OUT[1],u)}; };
 function dom(u){
  ch.forEach((c,i)=>{const v=vis(i,u), o=v.in*(1-v.out), e=c.style;
   e.opacity=o.toFixed(3); e.visibility=o<.004?'hidden':'visible';
-  const y=reduce?0:(1-v.in)*46-v.out*60, s=reduce?1:1-.07*(1-v.in)+.08*v.out;
+  const y=reduce?0:(1-v.in)*46-v.out*60-cl(u-i,i===3?0:-.3,.3)*SEG*(i===3?.06:.14),   // the words move with the finger from the first pixel
+    s=reduce?1:1-.07*(1-v.in)+.08*v.out;
   e.transform=`translate3d(0,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`; e.pointerEvents=o>.6?'auto':'none';});
- const down=sm(.3,.7,u);   // foreground fold leaves the frame after the hero
+ const down=sm(.04,.66,u);   // foreground fold leaves the frame after the hero
  lip.style.transform=`translate3d(${(-u*1.2).toFixed(2)}%,${(down*105).toFixed(1)}%,0)`;
  cta.style.transform=`translate3d(0,${(sm(3.55,3.9,u)*180).toFixed(1)}px,0)`; cta.style.visibility=u>3.9?'hidden':'visible';
 }
 function gl(u,t){
- if(!R)return; const k=Math.min(3,Math.floor(u)), f=u-k, m=sm(.35,.97,f);
+ if(!R)return; const k=Math.min(3,Math.floor(u)), f=u-k, m=sm(k?.2:.03,.96,f);
  U.uA.value=BASE[k]; U.uB.value=BASE[k+1]; U.uM.value=BASE[k]===BASE[k+1]?0:m;
  const down=-1.45*H, up=.60*H;
  U.uLv.value= u<2.34?-60 : u<2.98?mixn(down,up,sm(2.34,2.98,u)) : u<3.40?up : u<3.98?mixn(up,down,sm(3.40,3.98,u)) : -60;
@@ -227,7 +238,7 @@ function gl(u,t){
 const read=()=>cl(scrollY/SEG,0,4);
 addEventListener('scroll',()=>{tp=read();wake()},{passive:true});
 let lastInput=performance.now(); const wake=()=>{lastInput=performance.now();dirty=true};
-const point=e=>{ptr.tx=e.clientX/innerWidth*2-1; ptr.ty=-(e.clientY/innerHeight*2-1); ptr.tk=1; wake()};
+const point=e=>{ptr.tx=e.clientX/innerWidth*2-1; ptr.ty=-(e.clientY/(canvas.clientHeight||innerHeight)*2-1); ptr.tk=1; wake()};
 addEventListener('pointermove',point,{passive:true}); addEventListener('pointerdown',point,{passive:true});
 addEventListener('touchmove',e=>point(e.touches[0]),{passive:true});
 document.querySelectorAll('[data-u]').forEach(a=>a.onclick=e=>{e.preventDefault();scrollTo({top:+a.dataset.u*SEG,behavior:reduce?'auto':'smooth'})});
@@ -245,9 +256,10 @@ function loop(now){ requestAnimationFrame(loop);
  if(idle&&!dirty){ft.length=0;return}                      // nothing moving: nothing is drawn
  if(reduce&&!dirty&&p===tp)return; dirty=false;
  if(hold>0)hold--; else if(FIX===null&&!Q.has('dpr')){ft.push(gap); if(ft.length>=45){const m=ft.reduce((a,b)=>a+b)/ft.length; ft=[];
-   const nx=STEPS.find(v=>v<dpr-.01); if(m>22&&nx){dpr=nx;size(true);vw=innerWidth;hold=60}}}
+   const nx=STEPS.find(v=>v<dpr-.01); if(m>22&&nx){dpr=nx;size(true);hold=60}}}
  draw(now); }
 window.__ora={ready:true,rec:false,
+ settled(){return p===tp&&!dirty},
  sweep(ms,a,b){const t0=performance.now();(function s(n){const k=Math.min(1,(n-t0)/ms);scrollTo(0,mixn(a,b,k)*SEG);if(k<1)requestAnimationFrame(s)})(t0)},
  tour(a,b,move,rest){const seq=[];let n=a;while(n!==b){const m=n+Math.sign(b-a);seq.push([n,m]);n=m}let i=0;const go=()=>{if(i>=seq.length)return;const [x,y]=seq[i++];const t0=performance.now();(function s(now){const k=Math.min(1,(now-t0)/move),e=.5-.5*Math.cos(Math.PI*k);scrollTo(0,mixn(x,y,e)*SEG);if(k<1)requestAnimationFrame(s);else setTimeout(go,rest)})(t0)};go()},
  at(u){scrollTo(0,u*SEG);tp=p=u;wake()},
