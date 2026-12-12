@@ -72,8 +72,8 @@ svg.full{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 const Q=new URLSearchParams(location.search), TEST=Q.has('p');
 const $=id=>document.getElementById(id);
 
-fetch('_wm_paths.txt').then(r=>r.text()).then(t=>{const P=t.split('|');
- window.WM=P; $('logo').innerHTML=`<g class="lg" fill="#F2F1F4"><path fill-rule="evenodd" d="${P[0]}"/><path d="${P[1]}"/><path d="${P[2]}"/></g>`; $('logoDot').innerHTML=`<circle cx="${P[4]}" cy="137" r="23" fill="#7F4DFE"/>`; start();});
+// current logo: exact crops of the logo board (assets/logo/)
+addEventListener('DOMContentLoaded',()=>{ $('logo').innerHTML=`<image href="assets/logo/ora-letters.png" x="-2.10" y="-3.00" width="563.94" height="165.93"/>`; $('logoDot').innerHTML=`<image href="assets/logo/ora-dot.png" x="578.64" y="111.47" width="51.46" height="51.46"/>`; start(); });
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 let p=+(Q.get('p')||0),tp=p,mx=+(Q.get('mx')||0),my=+(Q.get('my')||0),tmx=mx,tmy=my;
 // scale compensation so a layer at depth z keeps its on-screen size at rest

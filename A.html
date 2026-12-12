@@ -54,10 +54,8 @@ nav .links{display:flex;gap:2.4vw;font:400 clamp(10px,.8vw,14px) GeistMono,monos
 import * as THREE from 'three';
 const Q=new URLSearchParams(location.search), TEST=Q.has('p');
 const GL=document.getElementById('gsvg'); 
-const P=(await (await fetch('_wm_paths.txt')).text()).split('|');
-const frag=`<path fill-rule="evenodd" d="${P[0]}"/><path d="${P[1]}"/><path d="${P[2]}"/>`;
-GL.innerHTML=frag;
-document.getElementById('logo').innerHTML=`<g fill="#F2F1F4"><path fill-rule="evenodd" d="${P[0]}"/><path d="${P[1]}"/><path d="${P[2]}"/></g><circle cx="${P[4]}" cy="137" r="23" fill="#7F4DFE"/>`;
+GL.innerHTML=`<image href="assets/logo/ora-letters.png" x="-2.10" y="-3.00" width="563.94" height="165.93" opacity=".22"/>`;
+document.getElementById('logo').innerHTML=`<image href="assets/logo/ora-letters.png" x="-2.10" y="-3.00" width="563.94" height="165.93"/><image href="assets/logo/ora-dot.png" x="578.64" y="111.47" width="51.46" height="51.46"/>`;
 const mobile=innerWidth<700;
 function mk(canvas,front){
  const r=new THREE.WebGLRenderer({canvas,antialias:!TEST||Q.get('aa')!=='0',alpha:true,preserveDrawingBuffer:true});
