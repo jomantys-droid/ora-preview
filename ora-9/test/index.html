@@ -1,0 +1,691 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="dark">
+<link rel="modulepreload" href="../../assets/js/three.module.js"><link rel="modulepreload" href="../../assets/js/three.core.js">
+<script>setTimeout(function(){if(!window.__ora)document.documentElement.classList.add("static")},6000)</script>
+<title>ora.design — ORA-9 test build (not published)</title>
+<style>
+@font-face{font-family:Manrope;src:url(../../assets/fonts/manrope-latin-wght-normal.woff2);font-weight:200 800}
+@font-face{font-family:ISerif;src:url(../../assets/fonts/instrument-serif-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:Mono;src:url(../../assets/fonts/geist-mono-latin-400-normal.woff2)}
+@font-face{font-family:Manrope;src:url(../../assets/fonts/manrope-latin-ext-wght-normal.woff2);font-weight:200 800;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:ISerif;src:url(../../assets/fonts/instrument-serif-latin-ext-400-italic.woff2);font-style:italic;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Mono;src:url(../../assets/fonts/geist-mono-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF}
+:root{--black:#050409;--off:#F2F1F4;--vio:#7F4DFE;--v3:#B9A2FF;--v7:#5B2EE0;--q:#BDB8CC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--black)}
+body{background:var(--black);color:var(--off);font-family:Manrope,sans-serif;font-weight:300}
+/* phone toolbars: nothing on screen is anchored to the moving bottom edge. --sh/--lh = small/large viewport, held by the script */
+#gl{position:fixed;left:0;top:0;width:100%;height:var(--lh,100lvh);display:block}
+.ch{position:fixed;left:0;right:0;top:0;height:var(--sh,100svh);display:flex;flex-direction:column;justify-content:center;padding:74px 24px 96px;will-change:transform,opacity;transform-origin:30% 50%}
+.eb{font:400 12px/1.4 Mono,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--q);margin-bottom:16px}
+h1,h2{font-weight:200;letter-spacing:-.035em;line-height:1.04}
+h1{font-size:11.6vw} h2{font-size:9vw;margin-bottom:22px}
+em{font-family:ISerif,serif;font-style:italic;letter-spacing:-.01em}
+h1 em{display:block;font-size:1.22em;line-height:1} h1 em i{font-style:normal;color:var(--vio)}
+.sub{margin-top:18px;max-width:34ch;font-size:16px;line-height:1.55;color:#cfcbd9}
+#c0{justify-content:flex-end;padding-bottom:128px}
+#c1,#c2,#c3,#c4{visibility:hidden;opacity:0}   /* before the script runs only the hero shows */
+/* work */
+.cards{display:grid;gap:10px;perspective:1200px}
+.card{display:grid;grid-template-columns:80px 1fr;gap:14px;align-items:center;padding:10px;border:1px solid #2a2440;border-radius:14px;background:rgba(12,9,24,.82)}
+.card svg{width:80px;height:70px;border-radius:8px;background:#0b0816;display:block}
+.card b{display:block;font-weight:600;font-size:16px}
+.card p{font-size:13px;line-height:1.45;color:#cfcbd9}
+.card.lt{display:block;padding:6px 10px}
+.card.lt svg{width:100%;height:auto;aspect-ratio:360/188;background:none;will-change:transform}
+.card.lt small{margin:2px 0 0}
+.card small{display:block;font:400 10px Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--v3);margin-bottom:4px}
+#c1 .eb,#c2 .eb,#c2 .hint{color:var(--off)}
+#c0 .sub{color:var(--off)}
+/* capabilities */
+ul.cap{list-style:none;font-size:17px;line-height:1;display:grid;gap:13px;text-shadow:0 0 12px #050409,0 0 4px #050409}
+ul.cap li span{font:400 11px Mono,monospace;color:var(--v3);margin-right:14px}
+.hint{margin-top:18px;font:400 11px Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--q)}
+/* process: dark type on the pale face of the fold */
+#c3{color:var(--black);justify-content:flex-start;padding-top:calc(var(--sh,100svh)*.235)}
+#c3 .eb{color:#55506A} #c3 h2 em{color:var(--v7)}
+ol.steps{list-style:none;display:grid;gap:7px}
+ol.steps li{border-top:1px solid #cdc8da;padding-top:6px;font-size:13px;line-height:1.4;color:#2c2838;display:grid;grid-template-columns:28px 1fr}
+ol.steps li span{font:400 11px Mono,monospace;color:var(--v7);padding-top:3px} ol.steps b{font-weight:700;color:var(--black);display:block;font-size:15px}
+.acc{margin-top:10px;font-size:12px;line-height:1.5;color:#55506A;max-width:52ch}
+/* enquiry */
+#c4{justify-content:center;align-items:center;text-align:center;padding-bottom:110px}
+#c4 h2{font-size:11vw;max-width:12ch}
+.btn{display:inline-block;border:0;border-radius:999px;background:#7040F0;color:#fff;font:400 13px Mono,monospace;letter-spacing:.14em;text-transform:uppercase;padding:19px 30px;text-align:center}
+footer span{display:block}
+footer{position:absolute;left:24px;right:24px;bottom:18px;font:400 10px/2 Mono,monospace;letter-spacing:.1em;color:#9D98AD;text-transform:uppercase}
+/* chrome */
+#lip{position:fixed;left:-5%;top:calc(var(--sh,100svh)*.74);width:110%;height:calc(var(--sh,100svh)*.26);overflow:visible;pointer-events:none;will-change:transform}
+nav{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;z-index:5;background:linear-gradient(rgba(5,4,9,.74),rgba(5,4,9,.6) 58%,rgba(5,4,9,0))}
+nav svg{height:24px;width:auto;display:block}
+nav .links{display:none} nav .menu{font:400 12px Mono,monospace;letter-spacing:.16em;text-transform:uppercase}
+#cta{position:fixed;left:24px;right:24px;top:calc(var(--sh,100svh) - 22px);translate:0 -100%;z-index:4;will-change:transform}
+#spacer{width:1px}
+@media (min-width:700px){
+ #c3 .eb{color:#3f3a54}
+ .ch{padding:110px 6vw 90px;justify-content:center}
+ h1{font-size:min(6vw,11vh)} h2{font-size:min(4.2vw,8vh);max-width:16ch;margin-bottom:3.6vh}
+ .sub{font-size:clamp(16px,1.2vw,21px)}
+ #c0{justify-content:flex-end;padding-bottom:13vh}
+ .cards{grid-template-columns:repeat(3,1fr);gap:2vw;max-width:1500px}
+ .cards{grid-template-columns:1fr 1fr 1.9fr}
+ .card{display:block;padding:14px}
+ .card.lt{display:flex;flex-direction:column;justify-content:center;padding:14px}
+ .card svg{width:100%;height:min(30vh,19vw);margin-bottom:16px}
+ .card.lt svg{height:auto;max-height:36vh;margin:0 0 8px}
+ .card:nth-child(1){transform:rotateY(7deg)} .card:nth-child(3){transform:rotateY(-7deg)}
+ .card b{font-size:20px} .card p{font-size:15px}
+ ul.cap{grid-template-columns:auto auto;justify-content:start;column-gap:4vw;row-gap:2.6vh;font-size:clamp(17px,1.5vw,26px)}
+ #c3{padding-top:25vh} ol.steps li{min-height:19vh}
+ ol.steps{grid-template-columns:repeat(6,1fr);gap:1.4vw}
+ ol.steps li{display:block;border-top:2px solid #cdc8da;padding-top:16px;font-size:14px} ol.steps b{font-size:19px;margin:8px 0}
+ .acc{font-size:15px;margin-top:6vh}
+ #c4 h2{font-size:min(6vw,12vh);max-width:14ch}
+ footer{left:6vw;right:6vw;display:flex;justify-content:space-between}
+ nav{padding:30px 4vw} nav svg{height:34px}
+ nav .menu{display:none} nav .links{display:flex;gap:2.4vw;font:400 13px Mono,monospace;letter-spacing:.16em;text-transform:uppercase}
+ nav a{color:#d8d4e2;text-decoration:none}
+ #cta{left:auto;right:4vw;top:auto;bottom:5vh;translate:none}
+ #lip{top:calc(var(--sh,100svh)*.76);height:calc(var(--sh,100svh)*.24)}
+}
+/* phone held sideways */
+@media (orientation:landscape) and (max-height:520px){
+ nav{padding:12px max(24px,env(safe-area-inset-left))} nav svg{height:22px}
+ .ch{padding:52px max(24px,env(safe-area-inset-right)) 14px max(24px,env(safe-area-inset-left));justify-content:center}
+ h1{font-size:40px} #c0{padding-bottom:60px} h2{font-size:26px;margin-bottom:12px;max-width:none}
+ .eb{margin-bottom:6px;font-size:11px} .sub{margin-top:8px;font-size:14px}
+ .cards{grid-template-columns:1fr 1fr 1.7fr;gap:10px}
+ .card{padding:8px} .card svg{height:74px;margin-bottom:8px} .card b{font-size:14px} .card p{font-size:12px} .card.lt{padding:8px}
+ .card.lt svg{height:auto;max-height:40vh;margin:0} #c1{padding-bottom:52px}
+ ul.cap{font-size:15px;row-gap:10px} .hint{margin-top:12px}
+ #c3{padding-top:21vh} ol.steps{grid-template-columns:repeat(3,1fr);gap:8px 14px}
+ ol.steps li{min-height:0;padding-top:5px;font-size:12px;display:grid;grid-template-columns:24px 1fr} ol.steps b{font-size:13px;margin:0}
+ .acc{font-size:11px;margin-top:8px;max-width:70ch}
+ #c4{padding-bottom:44px} #c4 h2{font-size:30px;max-width:20ch} footer{bottom:8px}
+ #cta{padding:12px 18px;bottom:12px;font-size:11px}
+ #c4 .hint{margin-top:8px}
+}
+/* shorter phones (toolbars shown): everything stays clear of the button */
+@media (max-width:699px) and (max-height:700px){
+ #c3{padding-top:calc(var(--sh,100svh)*.245)} #c3 .eb{margin-bottom:8px} #c3 h2{font-size:8.2vw;margin-bottom:10px}
+ ol.steps{gap:4px} ol.steps li{padding-top:4px;font-size:12px;line-height:1.35} ol.steps b{font-size:13px} .acc{margin-top:6px;font-size:11px}
+}
+@media (max-width:699px) and (max-height:600px){
+ .ch{padding-top:66px;padding-bottom:84px} h2{margin-bottom:12px} .eb{margin-bottom:8px}
+ .card{grid-template-columns:56px 1fr;padding:7px 10px} .card svg{width:56px;height:44px} .card p{display:none} .card small{margin-bottom:1px}
+ .cards{gap:8px} .card.lt svg{width:auto;height:128px;margin:0 auto}
+ #c0{padding-bottom:104px}
+ ol.steps{grid-template-columns:1fr 1fr;gap:6px 12px} ol.steps li{grid-template-columns:20px 1fr} #c3{padding-top:calc(var(--sh,100svh)*.245)}
+}
+@media (max-width:350px) and (max-height:600px){ #c3 h2{font-size:7.3vw;margin-bottom:6px} ol.steps{gap:3px 10px} ol.steps li{padding-top:3px} .acc{margin-top:3px} }
+/* no script in time (slow or failed download): a plain readable page. No WebGL: give the dark type its pale face. */
+/* ORA-9: long-press on the background selects nothing; text stays selectable */
+.btn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+@media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} .ch h1,.ch h2,.ch h3,.ch p,.ch li,.ch footer{-webkit-user-select:text;user-select:text}}
+html.o9md,html.o9md *,html.o9bg,html.o9bg *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+.static .ch{position:static;height:auto;min-height:70svh;visibility:visible!important;opacity:1!important;transform:none!important}
+.static #c3{background:var(--off)} .static #c4 footer{position:static;margin-top:40px}
+.static nav{position:absolute} .static #lip,.static #cta,.static #gl,.static #spacer{display:none}
+.nogl #c3{background:linear-gradient(transparent 14%,var(--off) 17%)} .nogl #gl{display:none}
+</style>
+<canvas id="gl"></canvas>
+
+<main>
+<section class="ch" id="c0"><p class="eb">Digital creative studio</p>
+ <h1>Digital experiences.<em>beyond ordinary<i>.</i></em></h1>
+ <p class="sub">Websites, 3D, motion and brand, made as one experience.</p></section>
+
+<section class="ch" id="c1"><p class="eb">Work and studies · our own, labelled</p>
+ <h2>Selected <em>experiments</em></h2>
+ <div class="cards">
+  <article class="card"><svg viewBox="0 0 96 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M70-4C30 14 16 50 52 88H100V-4Z" fill="#140c2e" stroke="#7F4DFE" stroke-width="2"/><path d="M0 70Q30 52 96 72" fill="none" stroke="#4520B0"/></svg><div><small>Study</small><b>One surface</b><p>The fold you are scrolling through.</p></div></article>
+  <article class="card"><svg viewBox="0 0 96 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#7F4DFE"><ellipse cx="58" cy="38" rx="6" ry="4"/><ellipse cx="57" cy="39" rx="15" ry="11"/><path d="M24 40C28 14 78 12 86 36S66 70 46 64 21 56 24 40Z"/><path d="M10 44C12 2 94-2 96 34S74 84 42 78 9 66 10 44Z"/><path d="M-2 50C-6-8 108-20 108 34S80 98 38 92-1 76-2 50Z"/></svg><div><small>Experiment · live in Capabilities</small><b>Violet Contour</b><p>Lines that answer your touch.</p></div></article>
+  <article class="card lt"><svg id="spec" viewBox="0 0 360 188" role="img" aria-label="Šviesa ir erdvė. Lithuanian letters set as display type." lang="lt">
+   <defs><clipPath id="sU"><path id="cU" d="M0 0H360V84C270 138 160 72 0 130Z"/></clipPath><clipPath id="sD"><path id="cD" d="M0 130C160 72 270 138 360 84V188H0Z"/></clipPath>
+    <linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="160"><stop offset="0" stop-color="#D9CCFF"/><stop offset="1" stop-color="#8B5CFF"/></linearGradient>
+    <g id="word" font-family="ISerif,serif" font-style="italic"><text x="10" y="80" font-size="82">Šviesa</text><text x="350" y="148" font-size="72" text-anchor="end">ir erdvė</text></g></defs>
+   <g clip-path="url(#sU)"><use href="#word" fill="#F2F1F4"/></g>
+   <g clip-path="url(#sD)"><use id="low" href="#word" fill="url(#fg)" transform="translate(10.5 0) skewX(-6)"/></g>
+   <path id="seam" d="M0 130C160 72 270 138 360 84" fill="none" stroke="#7F4DFE" stroke-width="1.2"/>
+   <text x="180" y="181" text-anchor="middle" font-family="Manrope" font-weight="300" font-size="15" letter-spacing="3" fill="#cfcbd9">Ą Č Ę Ė Į Š Ų Ū Ž</text>
+  </svg><small>Study · Lithuanian in display type</small></article>
+ </div></section>
+
+<section class="ch" id="c2"><p class="eb">Capabilities</p><h2>What we <em>create</em></h2>
+ <ul class="cap"><li><span>01</span>Premium websites</li><li><span>02</span>E-commerce experiences</li><li><span>03</span>Landing pages</li><li><span>04</span>Interactive 3D experiences</li><li><span>05</span>Architectural visualisation</li><li><span>06</span>Motion design</li><li><span>07</span>AI-powered advertising</li><li><span>08</span>Product visuals</li><li><span>09</span>Brand identity</li></ul>
+ <p class="hint">Touch, drag or point: the lines answer</p></section>
+
+<section class="ch" id="c3"><p class="eb">Process</p><h2>Human vision, <em>AI-powered execution.</em></h2>
+ <ol class="steps"><li><span>01</span><div><b>Discover</b>Research the business, find the opportunities.</div></li><li><span>02</span><div><b>Strategise</b>Direction, structure, goals, concept.</div></li><li><span>03</span><div><b>Design</b>Visual systems and interactions.</div></li><li><span>04</span><div><b>Create</b>AI-assisted workflows speed up production.</div></li><li><span>05</span><div><b>Refine</b>Human direction, quality checks, testing.</div></li><li><span>06</span><div><b>Deliver</b>Implementation, launch, support.</div></li></ol>
+ <p class="acc">Creative direction, final approval, client communication and accountability stay with the founder.</p></section>
+
+<section class="ch" id="c4"><p class="eb">Enquiries</p><h2>Tell us what it should <em>feel like.</em></h2>
+ <button class="btn" type="button">Start an enquiry</button>
+ <p class="hint">This form is not active yet.</p>
+ <footer><span>[Legal name] · [Registration no.]</span> <span>Privacy · EN · LT</span></footer></section>
+</main>
+<noscript><style>.card.lt svg{will-change:auto}.ch{position:static;height:auto;min-height:60vh;visibility:visible!important;opacity:1!important}#c3{background:var(--off)}#c4 footer{position:static;margin-top:40px}#lip,#cta,#gl{display:none}</style></noscript>
+
+<svg id="lip" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+ <defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="75" x2="0" y2="200"><stop offset="0" stop-color="#2b0f7a" stop-opacity=".97"/><stop offset=".45" stop-color="#140740"/><stop offset="1" stop-color="#050409"/></linearGradient></defs>
+ <path d="M0 150C200 90 330 180 540 165S840 70 1000 110V420H0Z" fill="url(#lg)"/>
+ <g fill="none" stroke="#7F4DFE" vector-effect="non-scaling-stroke"><path d="M0 150C200 90 330 180 540 165S840 70 1000 110" stroke-width="14" stroke-opacity=".07" vector-effect="non-scaling-stroke"/><path d="M0 150C200 90 330 180 540 165S840 70 1000 110" stroke-width="5" stroke-opacity=".16" vector-effect="non-scaling-stroke"/><path d="M0 150C200 90 330 180 540 165S840 70 1000 110" stroke-width="1.2" stroke-opacity=".8" vector-effect="non-scaling-stroke"/></g>
+</svg>
+<nav><svg viewBox="-6 -6 640 172" role="img" aria-label="ora."><image href="../../assets/logo/ora-letters.png" x="-2.10" y="-3.00" width="563.94" height="165.93"/><image href="../../assets/logo/ora-dot.png" x="578.64" y="111.47" width="51.46" height="51.46"/></svg>
+ <div class="links"><a href="#" data-u="1">Work</a><a href="#" data-u="2">Services</a><a href="#" data-u="3">Studio</a><a href="#" data-u="4">Contact</a></div><div class="menu">Menu</div></nav>
+<button class="btn" id="cta" type="button">Start an enquiry</button>
+<div id="spacer"></div>
+
+<script type="importmap">{"imports":{"three":"../../assets/js/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const Q=new URLSearchParams(location.search), $=s=>document.querySelector(s);
+const reduce=Q.has('reduce')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone=innerWidth<700||(matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<700), FIX=Q.has('t')?+Q.get('t'):null;
+const canvas=$('#gl');
+let R=null; try{R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){}
+const cap=+(Q.get('dpr')||(phone?1.5:1.75)); let dpr=Math.min(devicePixelRatio,cap);
+const STEPS=[1.75,1.5,1.25,1];
+/* one surface, one draw call. Shape work is in the vertex shader; the fragment shader only lights it. */
+const common=`uniform float uT,uM,uLv,uPtrK,uRest,uR; uniform vec2 uE,uPtr; uniform int uA,uB; uniform float uPh,uU,uPk; uniform vec2 uRes,uPs; uniform vec2 uIw,uIs,uM1,uM2,uM3,uPar; uniform float uK,uP,uR2,uRs,uSh,uAsp,uGn; uniform vec4 uQ; uniform vec4 uWv[3]; uniform vec2 uWw[3];`;
+const vert=common+`
+varying vec2 vQ; varying vec3 vW,vN; varying float vD,vS,vL,vH,vC,vP;
+float sig(float d){return 1./(1.+exp(clamp(d/.34,-30.,30.)));}
+/* x: signed distance to the fold edge, y: lift, z: terrain height */
+vec3 st(int k,vec2 q){ float W=uE.x,H=uE.y;
+ if(k==0){ vec2 c=mix(vec2(.80*W,.86*H),vec2(1.35*W,.50*H),uPh); float r=mix(1.95*H,.78*H,uPh);
+   float d=length(q-c)-r+.3*sin(q.x*.35+uT*.15);
+   float low=q.y-(-.80*H+.9*sin(q.x*.32+uT*.12)+.04*q.x);
+   return vec3(min(d,low+.4),4.0,0.); }
+ if(k==1){ float gap=mix(.90,1.00,uPh)*W*(1.+.13*cos(q.y/H*2.6+.5));
+   float d=gap-abs(q.x-.5*sin(q.y*.28+uT*.1)); return vec3(d,3.6,0.); }
+ if(k==2){ vec2 a=q-vec2(.55*W,mix(.05,.45,uPh)*H), b=q-vec2(-.15*W,-.85*H), c=q-vec2(1.0*W,-.55*H);
+   float r=mix(.36,.40,uPh)*H;
+   float t=2.3*exp(-dot(a,a)/(r*r))+1.5*exp(-dot(b,b)/(r*r*1.4))+1.2*exp(-dot(c,c)/(r*r*.7))
+     +.22*sin(q.x*.7+uT*.2)*sin(q.y*.6-uT*.15);
+   return vec3(7.,3.6,t); }
+ float r=1.6*W+5.; float d=length(q-vec2(0.,-mix(.50,.58,uPh)*H-r))-r+.16*sin(q.x*.6+uT*.2);
+ return vec3(d,3.8,0.); }
+float wave(vec2 q){ return q.y-(uLv+.34*sin(q.x*.45+.6+uT*.12)+.02*q.x); }
+float hz(){return 1.-step(.3,uU);}
+float wvW(vec2 q){ float a=0.; for(int i=0;i<3;i++){ if(uWv[i].w<=0.) continue; float x=(length(q-uWw[i])-uWv[i].z*.55*uSh)/(.05*uSh);
+   a+=uWv[i].w*exp(-x*x*.5)*cos(x*2.2)*exp(-uWv[i].z*1.8); } return a*hz(); }
+float hgt(vec2 q,out float d,out float s,out float l,out float terr){
+ vec2 pI=q-uIw; float gI=exp(-dot(pI,pI)/uR2)*hz(); float wI=wvW(q); vec2 q0=q;
+ q+=pI*exp(-dot(pI,pI)/(uR2*2.2))*hz()*(.55*uP+.12*uK);
+ vec3 v=st(uA,q); if(uM>0.) v=mix(v,st(uB,q),uM);
+ d=v.x; s=sig(d); terr=v.z;
+ if(uPtrK>0.&&terr!=0.){ vec2 pq=q-uPtr; float g=exp(-dot(pq,pq)/(uR*3.)); vec2 wq=uPtr+pq*(1.-uPtrK*.6*g); terr=mix(st(uA,wq).z,st(uB,wq).z,uM)+uPtrK*1.05*exp(-dot(pq,pq)/uR); }
+ float h=s*v.y+terr+.22*sin(q.x*.5+q.y*.4+uT*.25)*s;
+ float wd=wave(q0); l=sig(wd);
+ float h2=mix(h,3.6+.16*sin(q.x*.55+q.y*.22)+.07*sin(q.y*.9-q.x*.3),l);
+ float dent=exp(-dot(pI,pI)/(uR2*.42))*hz();
+ return h2+gI*.42*uK-dent*2.5*uP+wI*.34; }
+void main(){ vec3 p=position; vQ=p.xy; float d,s,l,t,a,b,c,e; const float E=.07;
+ float h=hgt(p.xy,d,s,l,t);
+ float hx=hgt(p.xy+vec2(E,0.),a,b,c,e)-hgt(p.xy-vec2(E,0.),a,b,c,e);
+ float hy=hgt(p.xy+vec2(0.,E),a,b,c,e)-hgt(p.xy-vec2(0.,E),a,b,c,e);
+ vN=vec3(-hx/(2.*E),-hy/(2.*E),1.); vD=d; vS=s; vL=l; vH=t; vC=clamp(t/1.1,0.,1.); vec2 pp=p.xy-uPtr; vP=uPtrK*exp(-dot(pp,pp)/(uR*2.5));
+ p.z+=h; vec4 w=modelMatrix*vec4(p,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w;}`;
+const frag=common+`
+varying vec2 vQ; varying vec3 vW,vN; varying float vD,vS,vL,vH,vC,vP;
+float sig(float d){return 1./(1.+exp(clamp(d/.34,-30.,30.)));}
+
+/* ORA-8 helpers. sp: screen space, height = 1 */
+float ln(float k,float w){ return 1.-smoothstep(0.,1.25,abs(fract(k-.5)-.5)/max(w,1e-4)); }
+float quiet(){ vec2 sp=(gl_FragCoord.xy-.5*uRes)/uRes.y; vec2 m=abs(sp-uQ.xy)-uQ.zw; return 1.-.74*(1.-smoothstep(-.015,.045,max(m.x,m.y)))*clamp(max(uK,uP)*1.3,0.,1.); }
+float lnf(float k){ float w=fwidth(k); return ln(k,w)*(1.-smoothstep(.22,.45,w)); }
+/* 2. a long band of light travelling through the section */
+vec3 hue(float x){ x=clamp(x,0.,1.)*6.;
+ vec3 c0=vec3(.07,.03,.30),c1=vec3(.30,.12,.82),c2=vec3(.55,.34,1.),c3=vec3(.80,.50,1.),c4=vec3(.96,.92,1.),
+   c5=vec3(.45,.72,1.), c6=vec3(.06,.26,.45);
+ vec3 c=mix(c0,c1,clamp(x,0.,1.)); c=mix(c,c2,clamp(x-1.,0.,1.)); c=mix(c,c3,clamp(x-2.,0.,1.)); c=mix(c,c4,clamp(x-3.,0.,1.));
+ c=mix(c,c5,clamp(x-4.,0.,1.)); return mix(c,c6,clamp(x-5.,0.,1.)); }
+vec2 wvS(vec2 p){ vec2 o=vec2(0.); for(int i=0;i<3;i++){ if(uWv[i].w<=0.) continue; vec2 g=p-uWv[i].xy; float r=length(g); float x=(r-uWv[i].z*.55)/.045;
+   o+=g/max(r,1e-4)*uWv[i].w*exp(-x*x)*exp(-uWv[i].z*1.8); } return o; }
+vec3 ribbon(vec2 sp0,float asp){ vec2 sp=sp0;
+ float tall_=step(asp,1.); vec2 dir=normalize(mix(vec2(1.,.34),vec2(.42,1.),tall_)), per=vec2(-dir.y,dir.x);
+ float s=dot(sp,dir), len=mix(asp*1.05,1.2,tall_), x=s/len+.5, drift=(uU-1.)*.55+uT*.012;
+ vec3 o=vec3(0.);
+ for(int i=0;i<2;i++){ float f=float(i);
+  sp=sp0-uPar*f; s=dot(sp,dir); x=s/len+.5;
+  float d=dot(sp,per)-(.17-.30*f)*sin(s*(2.3+f)+drift*3.+f*2.4)-.045*sin(s*6.1-drift*4.)-mix(-.37,-.12,tall_)+f*mix(-.55,-.30,tall_);
+  float w=mix(.035,.125,clamp(x,0.,1.))*(1.-.45*f), e=d/w;
+  float body=exp(-e*e*1.1), core=exp(-e*e*18.);
+  float fil=ln(e*3.4+.6*sin(s*5.+f)+drift*2.,fwidth(e*3.4))*exp(-e*e*.8);
+  o+=hue(x+.18*sin(drift*2.)-.08*f)*(body*.46+core*.42+fil*.34)*(1.-.55*f); }
+ return o; }
+/* 3. more lines, three depths: far rays, deep contours, a ruled ribbon */
+vec3 lattice(vec2 sp,float asp){
+ float par=uU-2.; vec2 wv=wvS(sp);
+ vec2 g1=sp-uM1, g2=sp-uM2, g3=sp-uM3; float R=uRs;
+ vec2 q1=sp-g1*exp(-dot(g1,g1)/(R*R*2.6))*(.30*uK+.45*uP)+wv*.012;                       /* far: repelled, slow */
+ vec2 q2=sp+g2*exp(-dot(g2,g2)/(R*R*1.4))*(.55*uK+.55*uP)+vec2(-g2.y,g2.x)*exp(-dot(g2,g2)/(R*R))*uP*.9+wv*.022;   /* mid: drawn in and wound */
+ vec2 q3=sp+g3*exp(-dot(g3,g3)/(R*R*.8))*(.85*uK+.7*uP)+wv*.032;                         /* near: attracted, fastest */
+ q3.y-=(g3.y>0.?1.:-1.)*uP*.055*exp(-g3.x*g3.x/(R*R*1.6))*exp(-g3.y*g3.y/(R*R*.5));      /* the ruled lines part, then rejoin */
+ vec2 q=q1;
+ vec3 vio=vec3(.50,.32,1.), lil=vec3(.74,.66,1.);
+ vec2 v=q-vec2(.30*asp,.16+par*.10); float r=length(v), a=atan(v.y,v.x);
+ float far_=ln(a*44./6.2831853,44./6.2831853*1.2/max(r,.03)/uRes.y)*smoothstep(.07,.45,r);
+ vec3 o=vio*far_*.21;
+ q=q2; vec2 b=q*1.35+vec2(0.,par*.22);
+ float h=sin(b.x*3.1+1.)*sin(b.y*2.7-.4)+.6*sin((b.x+b.y)*4.3+2.)+.35*sin(b.x*7.-b.y*3.+uT*.1);
+ o+=vio*lnf(h*3.2)*.20;
+ q=q3; for(int i=0;i<2;i++){ float f=float(i), x=q.x+par*(.18+.2*f);
+  float y0=mix(-.30,.17,f)+.17*sin(x*mix(4.2,3.1,f)+.6+f*2.), y1=mix(-.20,.25,f)+.16*sin(x*mix(2.6,4.6,f)-1.4-f);
+  float dy=y1-y0; if(abs(dy)<.012) dy=.012; float k=(q.y-y0)/dy;
+  float in_=smoothstep(-.04,0.,k)*(1.-smoothstep(1.,1.04,k));
+  o+=mix(vio,lil,clamp(k,0.,1.))*lnf(k*mix(17.,11.,f))*in_*mix(.64,.40,f); }
+ { float r=length(g3); float lw=exp(-r*r/(R*R*1.7));
+   o+=vec3(.80,.72,1.)*lnf((r+.10*r*r)*34.)*lw*smoothstep(.012,.05,r)*(.10*uK+.42*max(uP,0.));
+   o*=1.+lw*(.7*uK+.8*max(uP,0.)); o+=vec3(.66,.52,1.)*length(wv)*.16; }
+ /* quieter behind the list */
+ vec2 m=abs(sp-vec2(mix(-.25,-.18,step(asp,1.))*asp,-.02))-vec2(mix(.20,.30,step(asp,1.))*asp,.25);
+ float box=smoothstep(-.03,.09,max(m.x,m.y));
+ return o*mix(.34,1.,box)*quiet(); }
+vec3 spectrum(vec2 p,float asp){
+ vec2 g=p-uIs; float r=length(g), lw=exp(-r*r/(uRs*uRs));
+ vec2 bend=-g*lw*(.60*uK+.85*uP)+vec2(-g.y,g.x)*lw*uP*.48+wvS(p)*.035;
+ vec2 dsp=g/max(r,1e-4)*lw*(.016*uK+.048*max(uP,0.))+wvS(p)*.012;
+ vec3 c=ribbon(p+bend,asp);
+ if(dot(dsp,dsp)>1e-6){ vec3 a=ribbon(p+bend+dsp,asp), b=ribbon(p+bend-dsp,asp);
+   c+=max(a-c,0.)*vec3(.62,.28,.85)+max(b-c,0.)*vec3(.22,.55,.95); }
+ c*=1.+lw*uGn*(.7*uK+.9*max(uP,0.)); c+=vec3(.10,.05,.30)*lw*uGn*(.3*uK+.5*max(uP,0.));
+ float er=r-uRs*.66*(1.-.18*uP), px=1./uRes.y;
+ c+=vec3(.82,.74,1.)*exp(-er*er/(px*px*2.6))*(.14*uK+.34*max(uP,0.))*(.55+.45*dot(g/max(r,1e-4),vec2(-.55,.83)));
+ c+=vec3(.55,.40,1.)*length(wvS(p))*.22;
+ vec2 tm=abs(p-uQ.xy)-uQ.zw; float tx=1.-smoothstep(-.01,.08,max(tm.x,tm.y));   /* behind the heading the light never gets brighter than at rest */
+ if(tx>0.) c=mix(c,min(c,ribbon(p,asp)),tx);
+ return c; }
+void main(){
+ vec3 N=normalize(vN), V=normalize(cameraPosition-vW); if(dot(N,V)<0.)N=-N;
+ float nv=clamp(dot(N,V),0.,1.), fr=1.-nv;
+ vec3 L=normalize(vec3(-.55,.65,.52)); float df=max(dot(N,L),0.), sp=pow(max(dot(reflect(-L,N),V),0.),24.);
+ vec3 vio=vec3(.498,.302,.996);
+ vec3 col=vec3(.0196,.0157,.0353)+vec3(.075,.052,.16)*df*df*vS+vio*sp*.22*vS;
+ { float run=clamp(-vD/5.,0.,1.);                                   // distance into the surface from the fold edge
+  float lit=clamp(.5+.5*sin((vQ.x*.30+vQ.y*.22)+uT*.07+1.2)*.9+(df-.6)*1.4,0.,1.);
+  vec3 body=mix(vec3(.060,.010,.215),vec3(.270,.055,.800),lit*(1.-run*.55));
+  body=mix(body,vec3(.035,.008,.125),smoothstep(.45,1.,run));
+  float rf=sin(vD*2.1+vQ.y*.45-vQ.x*.20+uT*.09); body+=vec3(.20,.07,.55)*pow(max(rf,0.),6.)*(1.-run)*.7;     // long reflections
+  body+=vec3(.50,.20,1.)*exp(-abs(vD)*2.3)*.62+vec3(.93,.88,1.)*exp(-abs(vD)*11.)*.80;                        // lit lip of the fold
+  body*=1.-.55*exp(-pow((vD+.95)*2.2,2.));                                                                     // shadow just behind the lip
+  col=mix(col,body,smoothstep(.15,.9,vS)*(1.-smoothstep(.02,.3,vH))); }
+ col+=vio*pow(fr,3.6)*1.25*smoothstep(.02,.35,vS)+vec3(.86,.80,1.)*pow(fr,14.)*.85*vS;
+ col+=vio*(.11*exp(-abs(vD)*1.8)+.03*exp(-abs(vD)*.5))*(1.-vS*.6);                 // soft glow along the edge, no bloom pass
+ if(uU<.3&&(uK>0.001||uWv[0].w+uWv[1].w+uWv[2].w>0.)){
+   vec2 pI=vQ-uIw; float rI=length(pI)/sqrt(uR2); float near=exp(-rI*rI*.7); float mat_=smoothstep(.15,.9,vS);
+   col+=vec3(.93,.88,1.)*exp(-abs(vD)*4.5)*near*(.55*uK+.55*max(uP,0.));
+   col+=vec3(.36,.14,.95)*near*(.16*uK+.22*max(uP,0.))*mat_;
+   float er=(rI-.78)*sqrt(uR2); float fw=max(fwidth(er),1e-4);
+   col+=vec3(.80,.70,1.)*exp(-er*er/(fw*fw*2.2))*max(uP,0.)*.75*mat_*(.6+.4*dot(normalize(pI+1e-4),vec2(-.6,.8)));
+   vec2 dn_=pI/max(length(pI),1e-4); float sl=dot(dn_,vec2(.62,-.78))*2.33*rI/.65*exp(-rI*rI/.5);   /* slope of the hollow seen from the light */
+   col*=1.+clamp(sl*uP,-.75,.9)*mat_;
+   col+=vec3(.50,.26,1.)*max(sl*uP,0.)*.35*mat_+vec3(.93,.88,1.)*pow(max(sl*max(uP,0.),0.),4.)*.45*mat_;
+   float dk=exp(-rI*rI/.42)*uP; float kk=dk*4.; float gg=abs(fract(kk-.5)-.5)/max(fwidth(kk),1e-4);
+   col+=vec3(.72,.60,1.)*(1.-smoothstep(0.,1.25,gg))*smoothstep(.04,.2,abs(dk))*mat_*.30;
+   float wI=0.; for(int i=0;i<3;i++){ if(uWv[i].w<=0.) continue; float x=(length(vQ-uWw[i])-uWv[i].z*.55*uSh)/(.022*uSh); wI+=uWv[i].w*exp(-x*x)*exp(-uWv[i].z*2.2); }
+   col+=(vec3(.55,.35,1.)*wI*.55*mat_+vec3(.93,.88,1.)*wI*exp(-abs(vD)*3.)*.8); }
+ float k=vH*4.2, g=abs(fract(k-.5)-.5)/max(fwidth(k),1e-4);              // Violet Contour: isolines of this same surface
+ float line=(1.-smoothstep(0.,1.35,g))*smoothstep(.06,.45,vH)*(1.-vS);
+ col+=mix(vio*.85,vec3(.73,.64,1.),vC*vC)*line*mix(.9,.68,uPh)*(1.+vP*.9)*mix(1.,quiet(),step(1.5,uU)*step(uU,2.5));
+ float face=smoothstep(.40,.62,vL);                                       // pale face of the fold
+ vec3 pale=vec3(.949,.945,.957)-vec3(.09,.095,.055)*(1.-df/L.z*.72)*.55-vec3(.16,.2,.02)*pow(fr,3.)*.6;
+ pale=clamp(pale,0.,.957);
+ float k2=(vQ.y+1.3*sin(vQ.x*.33+.7)+.6*sin(vQ.x*.9-vQ.y*.4))*1.5, g2=abs(fract(k2-.5)-.5)/max(fwidth(k2),1e-4);
+ float low=smoothstep(.12,.55,-vQ.y/uE.y);
+ pale=mix(pale,vec3(.80,.755,.965),(1.-smoothstep(0.,1.3,g2))*low*.75);
+ col=mix(col,pale,face);
+ float wd=vQ.y-(uLv+.34*sin(vQ.x*.45+.6+uT*.12)+.02*vQ.x);
+ col+=vio*(exp(-abs(wd)*2.6)*.55)*(1.-face*.7);
+ float asp=uRes.x/uRes.y; vec2 scr=(gl_FragCoord.xy-.5*uRes)/uRes.y;
+ float w2=1.-clamp(abs(uU-1.)*1.55,0.,1.); if(w2>0.) col+=spectrum(scr,asp)*w2*w2*(1.-face)*(1.-.55*smoothstep(.11,.17,scr.y)*(1.-smoothstep(.33,.40,scr.y)));
+ float w3=1.-clamp(abs(uU-2.)*1.7,0.,1.); if(w3>0.) col+=lattice(scr,asp)*w3*(1.-face);
+ col+=vec3(.66,.52,1.)*(1.-smoothstep(0.,1.6,abs(vD)/max(fwidth(vD),1e-4)))*uRest*.85;
+ col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.*1.6;   // dither: no banding in the glow
+ gl_FragColor=vec4(col,1.);}`;
+const U={uT:{value:0},uM:{value:0},uLv:{value:-20},uPtrK:{value:0},uRest:{value:0},uR:{value:phone?1.3:2.},uE:{value:new THREE.Vector2()},uPtr:{value:new THREE.Vector2()},uA:{value:0},uB:{value:1},uPh:{value:0},uU:{value:0},uPk:{value:0},uRes:{value:new THREE.Vector2()},uPs:{value:new THREE.Vector2()},uIw:{value:new THREE.Vector2()},uIs:{value:new THREE.Vector2()},uM1:{value:new THREE.Vector2()},uM2:{value:new THREE.Vector2()},uM3:{value:new THREE.Vector2()},uPar:{value:new THREE.Vector2()},uK:{value:0},uP:{value:0},uR2:{value:phone?3.6:2.3},uRs:{value:phone?.15:.19},uSh:{value:10},uAsp:{value:1},uGn:{value:phone?.45:1},uQ:{value:new THREE.Vector4(9,9,0,0)},uWv:{value:[new THREE.Vector4(0,0,0,0),new THREE.Vector4(0,0,0,0),new THREE.Vector4(0,0,0,0)]},uWw:{value:[new THREE.Vector2(),new THREE.Vector2(),new THREE.Vector2()]}};
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.1,100);
+const mesh=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.ShaderMaterial({uniforms:U,vertexShader:vert,fragmentShader:frag}));
+mesh.position.z=-6; scene.add(mesh);
+/* camera per chapter: x, y, z, lookY */
+const CAM_P=[[.5,0,15,0],[0,.2,14.2,0],[0,-3.2,14,-.4],[0,0,15,0],[0,1.0,15,.3]], CAM_L=[[1.5,0,15,0],[0,.2,13.8,0],[-1.0,-4.2,13.4,-.5],[0,0,15,0],[0,1.3,14.6,.4]];
+let CAM=CAM_L, tall=null;
+function shape(q){ if(q===tall)return; tall=q; cam.fov=q?44:32; U.uPh.value=q?1:0; CAM=q?CAM_P:CAM_L; mesh.geometry.dispose(); mesh.geometry=new THREE.PlaneGeometry(q?22:46,q?30:26,q?150:280,q?250:170); }
+const BASE=[0,1,2,3,3];
+/* ORA-8 fall. s: 0 = Process exactly as it stands, 1 = near-black. One continuous function of scroll, so it reverses cleanly. */
+const FALL0=3.38, FALLN=4-FALL0;
+const rt=new THREE.WebGLRenderTarget(4,4,{depthBuffer:true,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,wrapS:THREE.ClampToEdgeWrapping,wrapT:THREE.ClampToEdgeWrapping,anisotropy:4});
+const FU={uTex:{value:rt.texture},uRes:U.uRes,uS:{value:0},uPad:{value:new THREE.Vector2()},uG:{value:new THREE.Vector4(0,0,0,0)},uBt:{value:new THREE.Vector4(0,-.3,.1,.03)},uTx:{value:new THREE.Vector4(0,.05,.3,.12)},uHn:{value:new THREE.Vector4(0,-.4,.1,.01)},uGw:{value:[new THREE.Vector4(0,0,0,0),new THREE.Vector4(0,0,0,0),new THREE.Vector4(0,0,0,0)]}};
+const fallScene=new THREE.Scene();
+const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:FU,depthTest:false,depthWrite:false,
+vertexShader:`void main(){gl_Position=vec4(position.xy,0.,1.);}`,
+fragmentShader:`uniform sampler2D uTex; uniform vec2 uRes,uPad; uniform float uS; uniform vec4 uG,uBt,uTx,uHn; uniform vec4 uGw[3];
+float ln(float k,float w){ return (1.-smoothstep(0.,1.25,abs(fract(k-.5)-.5)/max(w,1e-4)))*(1.-smoothstep(.2,.42,w)); }
+#define S(a,b,x) smoothstep(a,b,x)
+void main(){
+ float s=uS, px=1./uRes.y, asp=uRes.x/uRes.y;
+ vec2 o=vec2(0.,.03); o+=(uG.xy-o)*.11*uG.z; vec2 c=(gl_FragCoord.xy-.5*uRes)*px-o; float r=length(c);
+ const vec3 bk=vec3(.0196,.0157,.0353);
+ float h=.17*S(.08,.62,s)+(length(vec2(.5*asp,.5))+.14-.17)*pow(S(.56,.97,s),1.5);      // event horizon radius
+ float d=max(r-h,0.);
+ /* the surface itself: opened around the horizon, drawn inward, sheared round it */
+ float P=S(0.,.60,s);
+ float rs=sqrt(max(r*r-h*h,0.))*(1.+.85*P);
+ float tw=1.7*P*P*exp(-d*2.6);
+ vec2 dir=mat2(cos(tw),sin(tw),-sin(tw),cos(tw))*(c/max(r,1e-5));
+ vec2 q=o+dir*rs;
+ vec2 half_=vec2(.5*asp,.5), B=half_+uPad*px, n=q/B, an=abs(n);
+ n=sign(n)*mix(an,.8+.2*tanh((an-.8)/.2),step(vec2(.8),an));                            // soft limit: no edge, no mirroring
+ vec3 col=texture2D(uTex,(n*B+half_+uPad*px)/(2.*B)).rgb;
+ float lum=dot(col,vec3(.333));
+ col=mix(col,vec3(.93,.925,.948),S(.55,.80,lum)*S(.04,.28,s));                          // terrain shading leaves the face: no soft lumps
+ float wk=(q.y+.05*sin(q.x*6.+1.)+.02*sin(q.x*13.))*30., ww=fwidth(wk);
+ col=mix(col,vec3(.34,.14,.90),ln(wk,ww)*.42*S(0.,.12,h)*S(.35,.8,lum));                  // its contour lines bend with it
+ /* light withdraws to the horizon: pale -> violet -> indigo -> near-black */
+ float kx=mix(mix(1.,.55,clamp(asp-1.,0.,1.)),1.,S(.18,.62,s));                    // wide screens: the light hugs the frame, then rounds
+ float t=(length(c*vec2(kx,1.))-mix(1.05,h*mix(1.,kx,.5)+.004,pow(S(.03,.66,s),.75)))/.40;
+ col*=mix(vec3(1.),vec3(.64,.47,1.),S(.14,.50,s)*S(.01,.20,d));                         // white survives only at the horizon
+ col*=mix(vec3(1.),vec3(.52,.30,1.),S(0.,.34,t));
+ col*=mix(vec3(1.),vec3(.34,.18,.66),S(.26,.68,t));
+ col=mix(col,bk,S(.52,1.,t));
+ col=mix(col,bk,S(.60,.84,s));
+ col=mix(col,vec3(.50,.28,.98),exp(-d*17.)*.62*S(.12,.30,s)*(1.-S(.55,.80,s))*step(h,r));   // violet seat for the bright rim
+ col=mix(col,bk,S(.34,.47,c.y+o.y)*S(.05,.22,s));                                        // the logo and menu keep a dark ground
+ /* FOLD's lines, crowding toward the horizon and dragged round it */
+ float a=atan(c.y,c.x);
+ float dk=max(S(.35,.9,t),S(.60,.80,s));
+ float k=log(d+.045)*6.+s*9.;
+ float spk=(a+P*.42/(d+.16))*56./6.2831853;
+ float spw=56./6.2831853*(1./max(r,.02)+P*.42/((d+.16)*(d+.16)))*px*1.1;
+ vec3 lines=vec3(.55,.34,1.)*ln(k,6./(d+.045)*px*1.15)*.66+vec3(.46,.30,.95)*ln(spk,spw)*.30;
+ col+=lines*dk*exp(-d*1.7)*(1.-S(.70,.93,s))*S(.05,.16,s);
+ /* light compressed at the horizon: a hair-thin core, a tight violet fall-off, one fine outer ring */
+ float amp=S(.07,.34,s)*(1.-S(.82,.98,s));
+ float side=.84+.16*cos(a-2.2+s*2.5);
+ col+=(vec3(.97,.95,1.)*exp(-pow(d/max(.0042,1.3*px),2.))+vec3(.74,.58,1.)*exp(-d*55.)*.55+vec3(.40,.16,.95)*exp(-d*13.)*.46)*amp*side;
+ col+=vec3(.80,.72,1.)*exp(-pow((r-h*1.14-.008)/(1.1*px),2.))*.55*amp*S(.22,.48,s)*(1.6-side);
+ /* inside: depth, not a flat disc — faint rings receding toward the centre */
+ vec3 inner=bk; float rr=max(r,.004), kk=log(rr/max(h,.004))*6.-s*6.;
+ inner+=vec3(.34,.20,.82)*ln(kk,6./rr*px*1.1)*S(.3*h,h,r)*.20*(1.-S(.66,.90,s));
+ inner+=vec3(.30,.12,.80)*exp((r-h)*46.)*.20*amp;
+ col=mix(col,inner,(1.-S(-px,px,r-h))*S(0.,.016,h));
+ col=mix(col,bk,S(.93,1.,s));
+ col=mix(col,bk,.88*S(.355,.42,abs(c.y+o.y))*S(.60,.74,s));                               // the ring passes behind nav and footer: keep them legible
+ col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.*1.6*S(0.,.03,s)*(1.-S(.95,1.,s));
+ float rest=S(.93,1.,s), K=uG.z, P2=uG.w;
+ if(rest>0.&&(K>.001||uGw[0].w+uGw[1].w+uGw[2].w>0.)){
+   vec2 c2=(gl_FragCoord.xy-.5*uRes)*px;
+   vec2 bp=c2-uBt.xy; float cr=uBt.w; vec2 bq=vec2(max(abs(bp.x)-(uBt.z-cr),0.),bp.y); float sd=length(bq)-cr;     /* distance to the button's outline */
+   float near=exp(-max(sd,0.)*3.6);
+   vec2 gp=c2-uG.xy; float pl=exp(-dot(gp,gp)*26.);
+   vec2 C=uBt.xy; vec2 v=c2-C; v-=gp*pl*.55*K;                                   /* lines bend toward the pointer */
+   float a=atan(v.y,v.x), rr=length(v);
+   float spk=(a+.55*max(P2,0.)/(max(sd,0.)+.14))*64./6.2831853;
+   float rk=log(max(length(vec2(max(abs(v.x)-uBt.z+cr,0.),v.y))-cr,0.)+.05)*8.+2.2*P2;
+   float ga=ln(spk,64./6.2831853*(1./max(rr,.03)+.55*max(P2,0.)/((max(sd,0.)+.14)*(max(sd,0.)+.14)))*px*1.1);
+   float gb=ln(rk,8./(max(sd,0.)+.05)*px*1.15);
+   vec3 f=(vec3(.55,.34,1.)*gb*.62+vec3(.46,.30,.95)*ga*.40)*(near*(.75*K+1.0*max(P2,0.))+pl*.75*K)*S(.004,.03,sd);
+   float off=mix(.085,.007,clamp(P2,0.,1.))+.03*(1.-K);
+   float e=sd-off;                                                               /* light compresses onto the button */
+   f+=(vec3(.97,.95,1.)*exp(-e*e/(px*px*2.4))*(.55*K+.85*max(P2,0.))+vec3(.45,.22,1.)*exp(-abs(e)*(30.+40.*max(P2,0.)))*(.30*K+.80*max(P2,0.)))*S(0.,.006,sd);
+   for(int i=0;i<3;i++){ if(uGw[i].w<=0.) continue; float x=(sd-uGw[i].z*.55)/.010; f+=(vec3(.80,.72,1.)*exp(-x*x)*.55+vec3(.40,.18,.95)*exp(-x*x*.04)*.22)*uGw[i].w*exp(-uGw[i].z*2.4); }
+   vec2 tq=abs(c2-uTx.xy)-uTx.zw; float tm=S(-.02,.07,max(tq.x,tq.y));           /* text keeps its dark ground */
+   vec2 hq=abs(c2-uHn.xy)-uHn.zw; float hm=S(-.008,.03,max(hq.x,hq.y)); col+=f*mix(.12,1.,tm)*mix(.06,1.,hm)*(1.-S(.34,.42,abs(c2.y)))*rest; }
+ gl_FragColor=vec4(col,1.);}`}));
+quad.frustumCulled=false; fallScene.add(quad);
+let rtKey='', tSurf=0, tPrev=0;
+/* scrolling: the fall gets about one extra screen. Native scroll, only the distance is longer */
+let EX=0;
+const yOf=u=>u<=FALL0?u*SEG:FALL0*SEG+(u-FALL0)/FALLN*(FALLN*SEG+EX);
+const uOf=y=>y<=FALL0*SEG?y/SEG:FALL0+(y-FALL0*SEG)/(FALLN*SEG+EX)*FALLN;
+
+const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(), hit=new THREE.Vector3(), plane=new THREE.Plane(new THREE.Vector3(0,0,1),2);
+const cl=(x,a,b)=>Math.min(b,Math.max(a,x)), sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)}, mixn=(a,b,t)=>a+(b-a)*t;
+let W=0,H=0,SEG=1,lockW=0,lockH=0,SH=0,LH=0;
+const coarse=matchMedia('(pointer:coarse)').matches;
+function probe(unit){const d=document.createElement('div'); d.style.cssText='position:fixed;top:0;width:0;visibility:hidden;height:100'+unit; document.body.appendChild(d); const v=d.offsetHeight; d.remove(); return v}
+/* on touch screens a toolbar collapsing is not a new layout: keep the heights until the width changes (rotation) */
+function measure(){ const w=innerWidth,h=innerHeight; if(coarse&&w===lockW&&Math.abs(h-lockH)<180)return false; lockW=w; lockH=h; SH=probe('svh')||h; LH=probe('lvh')||h;
+ const d=document.documentElement.style; d.setProperty('--sh',SH+'px'); d.setProperty('--lh',LH+'px'); return true }
+function size(force){ if(!measure()&&!force)return; const w=innerWidth,h=canvas.clientHeight||innerHeight;
+ SEG=SH*(phone?1.1:1.8); EX=(reduce||!R)?0:SH; $('#spacer').style.height=(4*SEG+EX+LH)+'px';
+ shape(w<h); H=21*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)); W=H*w/h; U.uE.value.set(W,H);
+ cam.aspect=w/h; cam.updateProjectionMatrix(); if(R){R.setPixelRatio(dpr); R.setSize(w,h,false); R.getDrawingBufferSize(U.uRes.value); const b=U.uRes.value,m=FU.uPad.value.set(Math.round(b.x*(b.x<b.y?.45:.25)),Math.round(b.y*.28)); rt.setSize(b.x+2*m.x,b.y+2*m.y); rtKey='';} }
+addEventListener('resize',()=>{const turned=innerWidth!==lockW, keep=tp; size(false); dirty=true;
+ if(turned){const hold_=()=>{scrollTo(0,yOf(keep));tp=p=keep;wake()}; hold_(); setTimeout(()=>{lockW=0;size(false);hold_()},350)}});   // rotation: same section, and viewport units can lag   // rotation: viewport units can lag the event
+const ch=[0,1,2,3,4].map(i=>$('#c'+i)), lip=$('#lip'), cta=$('#cta');
+let p=0,tp=0,dirty=true,ptr={x:0,y:0,k:0,tx:0,ty:0,tk:0};
+const vis=(i,u)=>{ const IN=[[-2,-1],[.48,.86],[1.66,1.94],[2.86,3.02],[3.80,3.96]][i], OUT=[[.14,.56],[1.42,1.66],[2.36,2.54],[3.36,3.48],[9,10]][i];
+ return {in:sm(IN[0],IN[1],u), out:sm(OUT[0],OUT[1],u)}; };
+function dom(u){
+ ch.forEach((c,i)=>{const v=vis(i,u), o=v.in*(1-v.out), e=c.style;
+  e.opacity=o.toFixed(3); e.visibility=o<.004?'hidden':'visible';
+  const y=reduce?0:(1-v.in)*46-v.out*(i===3?0:60)-cl(u-i,i===3?0:-.3,i===3?0:.3)*SEG*(i===3?.06:.14),   // the words move with the finger from the first pixel
+    s=reduce?1:1-.07*(1-v.in)+.08*v.out;
+  e.transform=`translate3d(0,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`; e.pointerEvents=o>.6?'auto':'none';});
+ const down=sm(.04,.66,u);   // foreground fold leaves the frame after the hero
+ lip.style.transform=`translate3d(${(-u*1.2).toFixed(2)}%,${(down*105).toFixed(1)}%,0)`;
+ cta.style.transform=`translate3d(0,${(sm(3.84,3.97,u)*180).toFixed(1)}px,0)`; cta.style.visibility=u>3.965?'hidden':'visible';
+}
+const cU=$('#cU'),cD=$('#cD'),seam=$('#seam'),low=$('#low'); let sc=null;
+function spec(u){ const c=Math.round(cl(110-(u-1)*170,40,160)); if(c===sc||Math.abs(u-1)>1)return; sc=c;
+ const e=`C270 ${c+28} 160 ${c-38} 0 ${c+20}`, f=`M0 ${c+20}C160 ${c-38} 270 ${c+28} 360 ${c-26}`;
+ cU.setAttribute('d',`M0 0H360V${c-26}${e}Z`); cD.setAttribute('d',f+'V188H0Z'); seam.setAttribute('d',f); low.setAttribute('transform',`translate(${(c*.105).toFixed(1)} 0) skewX(-6)`); }
+function gl(u,t){
+ if(!R)return; const fu=u; u=Math.min(u,FALL0); const k=Math.min(3,Math.floor(u)), f=u-k, m=sm(k?.2:.03,.96,f);
+ U.uA.value=BASE[k]; U.uB.value=BASE[k+1]; U.uM.value=BASE[k]===BASE[k+1]?0:m;
+ const down=-1.45*H, up=.60*H;
+ U.uLv.value= u<2.34?-60 : u<2.98?mixn(down,up,sm(2.34,2.98,u)) : up;
+ const a=CAM[k], b=CAM[k+1], c=[0,1,2,3].map(i=>mixn(a[i],b[i],m));
+ cam.position.set(c[0],c[1],c[2]); cam.lookAt(c[0]*.2,c[3],-4);
+ const on=1-Math.min(1,Math.abs(u-2)*2.2);       // the contour answers the pointer only in its own chapter
+ cam.updateMatrixWorld(); ray.setFromCamera(ndc.set(ptr.x,ptr.y),cam); if(ray.ray.intersectPlane(plane,hit)) U.uPtr.value.set(hit.x,hit.y); U.uPtrK.value=ptr.k*Math.max(0,on);
+ U.uRest.value=0; U.uU.value=u; U.uPk.value=ptr.k*Math.max(0,on); U.uPs.value.set(ptr.x*W/H*.5,ptr.y*.5); U.uT.value=t;
+ if(fu<=FALL0){R.render(scene,cam); return}
+ const key=[t,U.uRes.value.x,U.uRes.value.y].join(); if(key!==rtKey){rtKey=key; const w=U.uRes.value.x,h=U.uRes.value.y,m=FU.uPad.value; cam.setViewOffset(w,h,-m.x,-m.y,w+2*m.x,h+2*m.y); R.setRenderTarget(rt); R.render(scene,cam); R.setRenderTarget(null); cam.clearViewOffset()}
+ FU.uS.value=(fu-FALL0)/FALLN; R.render(fallScene,cam);
+}
+const read=()=>cl(uOf(scrollY),0,4);
+addEventListener('scroll',()=>{tp=read();wake()},{passive:true});
+let lastInput=performance.now(); const wake=()=>{lastInput=performance.now();dirty=true};
+let lift=0;
+const point=(x,y)=>{clearTimeout(lift); ptr.tx=x/innerWidth*2-1; ptr.ty=-(y/(canvas.clientHeight||innerHeight)*2-1); if(ptr.k<.03){ptr.x=ptr.tx;ptr.y=ptr.ty} ptr.tk=1; wake()};
+const release=ms=>{clearTimeout(lift); lift=setTimeout(()=>{ptr.tk=0;wake()},ms)};
+if(!reduce){
+ const mouse=e=>{if(e.pointerType!=='touch')point(e.clientX,e.clientY)};
+ addEventListener('pointermove',mouse,{passive:true}); addEventListener('pointerdown',mouse,{passive:true});
+ document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')release(0)});
+ const finger=e=>point(e.touches[0].clientX,e.touches[0].clientY);
+ addEventListener('touchstart',finger,{passive:true}); addEventListener('touchmove',finger,{passive:true});
+ addEventListener('touchend',()=>release(450),{passive:true}); addEventListener('touchcancel',()=>release(450),{passive:true});
+}else $('#c2 .hint').hidden=true;
+cta.onclick=()=>scrollTo({top:yOf(4),behavior:reduce?'auto':'smooth'});
+document.querySelectorAll('[data-u]').forEach(a=>a.onclick=e=>{e.preventDefault();scrollTo({top:yOf(+a.dataset.u),behavior:reduce?'auto':'smooth'})});
+size(true); tp=p=read(); const root=document.documentElement; root.classList.remove('static'); if(!R)root.classList.add('nogl');
+if(R){R.compile(scene,cam); R.compile(fallScene,cam); canvas.addEventListener('webglcontextrestored',()=>{rtKey='';dirty=true})}
+let last=0, ft=[], hold=120, st=[];
+function draw(now){ const u=reduce?Math.round(p):p; tSurf+=(now-tPrev)/1000*(1-sm(3.08,FALL0,u)); tPrev=now; const t=FIX!==null?FIX:(reduce?2:tSurf);
+ if(window.__i9step)__i9step(now); dom(reduce?u:p); spec(u); gl(u,t); }
+const METER=Q.has('meter')?document.body.appendChild(document.createElement('button')):null; let mn=0,ml=0,mw=0;
+if(METER){METER.style.cssText='position:fixed;left:50%;translate:-50% 0;top:env(safe-area-inset-top,0);z-index:9;background:#000;color:#fff;border:1px solid #555;font:11px monospace;padding:6px 8px;white-space:nowrap'; METER.textContent='scroll, then read me'; METER.onclick=()=>{mn=ml=mw=0;METER.textContent='reset'}}
+function loop(now){ requestAnimationFrame(loop);
+ const dt=Math.min(.05,last?(now-last)/1000:.016), gap=last?now-last:16; last=now;
+ const vm=(p>FALL0-.02&&p<3.99)?1.15:3.2; p+=cl((tp-p)*(1-Math.exp(-dt*9)),-vm*dt,vm*dt); if(Math.abs(tp-p)<3e-4)p=tp;
+ ptr.x+=(ptr.tx-ptr.x)*(1-Math.exp(-dt*7)); ptr.y+=(ptr.ty-ptr.y)*(1-Math.exp(-dt*7)); ptr.k+=(ptr.tk-ptr.k)*(1-Math.exp(-dt*(ptr.tk?6:2.4)));
+ const idle=p===tp&&now-lastInput>2500;
+ if(window.__ora.rec){st.push(gap)}
+ if(idle&&!dirty){ft.length=0;return}                      // nothing moving: nothing is drawn
+ if(reduce&&!dirty&&p===tp)return; dirty=false;
+ if(hold>0)hold--; else if(FIX===null&&!Q.has('dpr')){ft.push(gap); if(ft.length>=45){const m=ft.reduce((a,b)=>a+b)/ft.length; ft=[];
+   const nx=STEPS.find(v=>v<dpr-.01); if(m>22&&nx){dpr=nx;size(true);hold=60}}}
+ if(METER&&gap<500){mn++; if(gap>25)ml++; mw=Math.max(mw,gap); if(mn%15===0)METER.textContent=`frames ${mn} · late ${ml} · worst ${Math.round(mw)}ms · res ${dpr}`}
+ draw(now); }
+window.__i9env={u:()=>reduce?Math.round(p):p,U,FU,THREE,cam,phone,ptr,ray,ndc,plane,hit,W:()=>W,H:()=>H,at:u=>{scrollTo(0,yOf(u));tp=p=u},wake,canvas,cta,cost:(u)=>{const g=R.getContext(),x=new Uint8Array(4),f=()=>{gl(u,3);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,x)};f();f();const t=performance.now();for(let i=0;i<60;i++)f();return +((performance.now()-t)/60).toFixed(2)}};
+window.__ora={ready:true,rec:false,
+ ptrOn(){return ptr.tk}, u(){return +uOf(scrollY).toFixed(2)}, settled(){return p===tp&&!dirty},
+ sweep(ms,a,b){const t0=performance.now();(function s(n){const k=Math.min(1,(n-t0)/ms);scrollTo(0,yOf(mixn(a,b,k)));if(k<1)requestAnimationFrame(s)})(t0)},
+ tour(a,b,move,rest){const seq=[];let n=a;while(n!==b){const m=n+Math.sign(b-a);seq.push([n,m]);n=m}let i=0;const go=()=>{if(i>=seq.length)return;const [x,y]=seq[i++];const t0=performance.now();(function s(now){const k=Math.min(1,(now-t0)/move),e=.5-.5*Math.cos(Math.PI*k);scrollTo(0,yOf(mixn(x,y,e)));if(k<1)requestAnimationFrame(s);else setTimeout(go,rest)})(t0)};go()},
+ at(u){scrollTo(0,yOf(u));tp=p=u;wake()},
+ touch(x,y){point(x*innerWidth,y*innerHeight)}, off(){ptr.tk=0;wake()},
+ start(){st=[];this.rec=true}, stop(){this.rec=false;const a=st.slice().sort((x,y)=>x-y),n=a.length;return JSON.stringify({n,mean:+(a.reduce((s,x)=>s+x,0)/n).toFixed(2),p99:+a[Math.floor(.99*(n-1))].toFixed(1),slow:a.filter(x=>x>25).length,max:+a[n-1].toFixed(1),dpr})},
+ info(){return JSON.stringify({dpr,calls:R.info.render.calls,tris:R.info.render.triangles,gpu:R.getContext().getParameter(R.getContext().RENDERER)})}};
+requestAnimationFrame(loop);
+if(R&&!reduce){
+/* ORA-9 shared: turns one "point of influence" state into shader uniforms and the two DOM touches.
+   Used by the live mouse/finger driver (live.js) and by the scripted sim (i9.js, only with ?sim). */
+const E=window.__i9env, {U,FU,THREE,phone}=E;
+const sm01=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}, ss=(a,b,x)=>sm01((x-a)/(b-a));
+const btn=document.querySelector('#c4 .btn'), cards=document.querySelector('#c1 .cards');
+/* s: x,y (screen fractions), u (scroll position 0..4), k presence, p pressure, m [3 lagging points], wv [{x,y,age,a,c}] */
+function put(s){
+ const W=innerWidth,H=innerHeight,{x,y,u,k,p}=s,wv=s.wv;
+ const fz=1-ss(3.0,3.35,u), cz=ss(3.7,3.92,u);      // fold sections / contact screen
+ const sp=a=>[(a[0]-.5)*W/H,.5-a[1]];               // screen space, height = 1
+ const ch=E.canvas.clientHeight||H;
+ const world=a=>{E.ray.setFromCamera(E.ndc.set(a[0]*2-1,-(a[1]*H/ch*2-1)),E.cam); E.ray.ray.intersectPlane(E.plane,E.hit); return [E.hit.x,E.hit.y]};
+ E.cam.updateMatrixWorld();
+ const P=[x,y], s0=sp(P), m=s.m;
+ U.uIs.value.set(...s0); U.uIw.value.set(...world(P));
+ const c0=world([.5,0]),c1=world([.5,1]); U.uSh.value=Math.abs(c0[1]-c1[1]);
+ U.uK.value=k*fz; U.uP.value=p*fz;
+ U.uM1.value.set(...sp(m[0]||P)); U.uM2.value.set(...sp(m[1]||P)); U.uM3.value.set(...sp(m[2]||P));
+ U.uPar.value.set(s0[0]*.07*k*fz,s0[1]*.07*k*fz);
+ for(let i=0;i<3;i++){const w=wv[wv.length-1-i]; if(w&&fz>0&&!w.c){const q=sp([w.x,w.y]); U.uWv.value[i].set(q[0],q[1],w.age,w.a*fz); U.uWw.value[i].set(...world([w.x,w.y]))}else U.uWv.value[i].set(0,0,0,0)}
+ // text keeps its ground next to the light (section 2) and the line field (section 3)
+ const txt=Math.abs(u-1)<.6?'#c1 .eb,#c1 h2':Math.abs(u-2)<.7?'#c2 .eb,#c2 h2,#c2 li,#c2 .hint':'';
+ if(txt&&(k>0||p||wv.length)){const rs=[...document.querySelectorAll(txt)].map(e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()}).filter(r=>r.width);
+  const l=Math.min(...rs.map(r=>r.left)),r=Math.max(...rs.map(r=>r.right)),t=Math.min(...rs.map(r=>r.top)),b=Math.max(...rs.map(r=>r.bottom)), c=sp([(l+r)/2/W,(t+b)/2/H]); U.uQ.value.set(c[0],c[1],(r-l)/2/H,(b-t)/2/H)} else U.uQ.value.set(9,9,0,0);
+ // section 2: the card deck turns a few degrees
+ const cw=k*sm01(1-Math.abs(u-1)*1.6);
+ cards.style.transform=cw>.001?`perspective(1400px) rotateY(${(s0[0]*3.2*cw).toFixed(2)}deg) rotateX(${(s0[1]*3*cw).toFixed(2)}deg) translate3d(${(-s0[0]*8*cw).toFixed(1)}px,${(s0[1]*8*cw).toFixed(1)}px,0)`:'';
+ // contact: gravity (during the fall only the desktop pointer pulls)
+ const G=FU.uG.value, gk=u>3.3&&!(phone&&u<3.9)?k*ss(3.3,3.5,u):0; G.set(s0[0],s0[1],gk,p*cz);
+ if(u>3&&(gk>0||p||wv.length)){const b=btn.getBoundingClientRect(), h2=document.querySelector('#c4 h2').getBoundingClientRect(), eb=document.querySelector('#c4 .eb').getBoundingClientRect();
+  if(b.width){ const bc=sp([(b.left+b.width/2)/W,(b.top+b.height/2)/H]); FU.uBt.value.set(bc[0],bc[1],b.width/2/H,b.height/2/H);
+   const tc=sp([(h2.left+h2.width/2)/W,(eb.top+h2.bottom)/2/H]); FU.uTx.value.set(tc[0],tc[1],h2.width/2/H*.8,(h2.bottom-eb.top)/2/H);
+   const rg=document.createRange(); rg.selectNodeContents(document.querySelector('#c4 .hint')); const hr=rg.getBoundingClientRect(), hc=sp([(hr.left+hr.width/2)/W,(hr.top+hr.height/2)/H]); FU.uHn.value.set(hc[0],hc[1],hr.width/2/H,hr.height/2/H); }}
+ for(let i=0;i<3;i++){const w=wv[wv.length-1-i]; if(w&&cz>0&&w.a===1) FU.uGw.value[i].set(0,0,w.age,cz); else FU.uGw.value[i].set(0,0,0,0)}
+ const pp=Math.max(-.3,p)*cz, kc=k*cz;
+ btn.style.scale=Math.abs(pp)>.002?String(1-.04*pp):''; btn.style.boxShadow=kc>.01?`0 0 ${(14+26*Math.max(0,pp)).toFixed(0)}px rgba(127,77,254,${(.25*kc+.35*Math.max(0,pp)).toFixed(2)}), inset 0 0 0 1px rgba(255,255,255,${(.18*kc+.35*Math.max(0,pp)).toFixed(2)}), inset 0 ${(3*Math.max(0,pp)).toFixed(1)}px 9px rgba(20,6,60,${(.6*Math.max(0,pp)).toFixed(2)})`:'';
+}
+if(Q.has("sim")){
+
+/* Only runs with ?sim in the URL (used to film the proposal clips). ORA-9 proposal sim: a scripted pointer/finger, stepped at 60 Hz from t=0, so every still and clip frame is repeatable.
+   The interaction grammar lives here: one presence k, one pressure p (spring), one wavefront per press and per release. */
+{
+const mark=document.body.appendChild(document.createElement('div'));
+mark.style.cssText='position:fixed;left:0;top:0;z-index:20;pointer-events:none;display:none';
+const arrow='<svg width="22" height="28" viewBox="0 0 22 28" style="display:block"><path d="M2 2V22L7.5 17.5L11 26L15 24.3L11.6 16.2L19 16Z" fill="#fff" stroke="#000" stroke-width="1.4"/></svg>';
+const SEC={hero:0,light:1,lines:2,contact:4};
+/* keys: time, x, y (fractions of the screen) ; present [from,to] ; down [from,to] */
+const PATHS={
+ hero:{l:[[0,.98,.72],[.8,.93,.60],[1.8,.485,.36],[2.2,.47,.35],[3.1,.435,.41],[5,.45,.43]], p:[[0,.99,.80],[.8,.96,.72],[1.8,.66,.33],[2.2,.64,.32],[3.1,.56,.39],[5,.56,.39]]},
+ light:{l:[[0,.99,.40],[.8,.93,.32],[1.8,.665,.165],[2.2,.655,.17],[3.1,.605,.245],[5,.60,.25]], p:[[0,.99,.14],[.8,.92,.13],[1.8,.66,.115],[2.2,.64,.12],[3.1,.42,.135],[5,.42,.135]]},
+ lines:{l:[[0,.99,.30],[.8,.93,.33],[1.8,.71,.43],[2.2,.70,.44],[3.1,.625,.52],[5,.62,.52]], p:[[0,.99,.45],[.8,.92,.48],[1.8,.70,.56],[2.2,.68,.57],[3.1,.52,.62],[5,.52,.62]]},
+ /* contact: offsets from the enquiry button */
+ contact:{l:[[0,.45,-.05],[.8,.38,0],[1.8,.11,.09],[2.2,.045,.008],[3.1,.045,.008],[3.7,.06,.02],[5,.22,.14]], p:[[0,.45,-.05],[.8,.40,0],[1.8,.22,.04],[2.2,.14,.004],[3.1,.14,.004],[3.7,.15,.02],[5,.3,.1]]}
+};
+const PRESENT=[.8,3.9], DOWN=[2.2,3.1], sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function raw(path,t){let i=0;while(i<path.length-2&&t>path[i+1][0])i++;const a=path[i],b=path[i+1],f=sm((t-a[0])/(b[0]-a[0]));return [a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}
+let ORG=[0,0];
+function at(path,t){const a=raw(path,t);return [ORG[0]+a[0],ORG[1]+a[1]]}
+let cur=null;
+window.__i9=function(sec,t,opt={}){
+ const W=innerWidth,H=innerHeight,u=opt.u??SEC[sec];
+ if(cur!==sec+u){E.at(u);cur=sec+u}
+ const path=PATHS[sec][phone?'p':'l'];
+ const r0=btn.getBoundingClientRect(); ORG=sec==='contact'?[(r0.left+r0.width/2)/W,(r0.top+r0.height/2)/H]:[0,0]; btn.style.scale=btn.style.boxShadow='';
+ let k=0,p=0,pv=0,wv=[],was=false, m=[null,null,null]; const dt=1/120;
+ const present=phone?[1.5,DOWN[1]+.05]:PRESENT;                       // phones have no hover: presence starts at touch-down
+ const down=phone?[1.5,DOWN[1]]:DOWN, press=DOWN;                     // phone: finger down at 1.5 s, pressure builds once it rests
+ for(let s=0;s<=t+1e-9;s+=dt){
+  const [x,y]=at(path,s), pr=s>=present[0]&&s<present[1], dn=s>=press[0]&&s<press[1];
+  k+=((pr?1:0)-k)*(1-Math.exp(-dt*(pr?6:2.4)));
+  if(dn){p+=(1-p)*(1-Math.exp(-dt/.22));pv=0}else{const w0=2*Math.PI*1.6,z=.42; pv+=(-w0*w0*p-2*z*w0*pv)*dt; p+=pv*dt}
+  if(dn!==was){wv.push({x,y,t:s,a:dn?.5:1});was=dn}
+  const P=[x,y],rate=[2.6,5,12]; for(let i=0;i<3;i++){ if(!m[i]||k<.02)m[i]=P.slice(); for(let j=0;j<2;j++)m[i][j]+=(P[j]-m[i][j])*(1-Math.exp(-dt*rate[i])) }
+ }
+ if(opt.none){k=0;p=0;wv=[]}
+ if(Math.abs(p)<.004&&!(t<DOWN[1]))p=0; if(k<.004)k=0;
+ const [x,y]=at(path,t);
+ E.ptr.x=E.ptr.tx=x*2-1; E.ptr.y=E.ptr.ty=-(y*H/(E.canvas.clientHeight||H)*2-1); E.ptr.k=E.ptr.tk=(sec==='lines'?k:0);
+ const w3=opt.none?[]:wv.filter(w=>sec!=='contact'||w.a===1).map(w=>({x:w.x,y:w.y,age:t-w.t,a:w.a}));
+ put({x,y,u,k,p,m,wv:w3});
+ // the marker shows where the scripted pointer/finger is (not part of the design)
+ const vis=t>=(phone?1.5:0)&&t<(phone?DOWN[1]+.05:PRESENT[1])&&!opt.none; mark.style.display=vis?'block':'none';
+ const dn=t>=DOWN[0]&&t<DOWN[1];
+ mark.innerHTML=phone?`<div style="width:46px;height:46px;margin:-23px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(255,255,255,${dn?.34:.12});box-shadow:0 0 0 1px rgba(0,0,0,.5)"></div>`:(dn?'<div style="position:absolute;width:30px;height:30px;left:-13px;top:-13px;border-radius:50%;border:2px solid rgba(255,255,255,.8)"></div>':'')+arrow;
+ mark.style.transform=`translate(${x*W}px,${y*H}px)`;
+ E.wake(); return +p.toFixed(3);
+};
+}
+
+} else {
+/* ORA-9 test build: a real mouse and finger. One presence k, one pressure p (spring), a wave per press and release.
+   All touch listeners are passive: the page's scrolling is never blocked. */
+const root=document.documentElement, ST={x:.5,y:.5,tx:.5,ty:.5,k:0,p:0,pv:0,near:false,held:false,heldAt:0,m:[null,null,null],wv:[],zero:true,presses:0};
+let last=0, T=null, scrolledAt=-1e9, lift=0, pend=0;
+window.__live=ST;
+const now_=()=>performance.now();
+const onContact=()=>E.u()>3.9;
+const onBtn=(x,y,pad)=>{const b=btn.getBoundingClientRect();return x>b.left-pad&&x<b.right+pad&&y>b.top-pad&&y<b.bottom+pad};
+/* is the point on actual letters (then leave text selection alone) */
+function onText(el,x,y){ for(const n of el.childNodes){ if(n.nodeType!==3||!n.textContent.trim())continue; const g=document.createRange(); g.selectNodeContents(n);
+  for(const r of g.getClientRects()) if(x>=r.left-4&&x<=r.right+4&&y>=r.top-4&&y<=r.bottom+4) return true; } return false }
+const move=(x,y)=>{ST.tx=x/innerWidth; ST.ty=y/innerHeight; if(ST.k<.03&&!ST.held){ST.x=ST.tx;ST.y=ST.ty} E.wake()};
+const wave=a=>{ST.wv.push({x:ST.tx,y:ST.ty,t:now_(),age:0,a}); if(ST.wv.length>3)ST.wv.shift(); E.wake()};
+const press=()=>{ST.presses++; ST.held=true; ST.near=true; ST.heldAt=now_(); ST.pv=0; wave(.5)};
+const release=quiet=>{ if(!ST.held)return; ST.held=false; if(!quiet&&(onContact()||now_()-ST.heldAt>200))wave(1); E.wake()};
+const leave=()=>{clearTimeout(lift); ST.near=false; E.wake()};
+/* ---- mouse (and pen on a desktop) */
+const mouseOnly=e=>e.pointerType!=='touch'&&!T;
+addEventListener('pointermove',e=>{if(!mouseOnly(e))return; clearTimeout(lift); ST.near=true; move(e.clientX,e.clientY)},{passive:true});
+addEventListener('pointerdown',e=>{if(!mouseOnly(e)||e.button!==0)return; clearTimeout(lift); ST.near=true; move(e.clientX,e.clientY); ST.x=ST.tx; ST.y=ST.ty;
+  if(!onText(e.target,e.clientX,e.clientY)) root.classList.add('o9md');        // dragging on the background selects no text
+  press()},{passive:true});
+addEventListener('pointerup',e=>{if(e.pointerType==='touch')return; root.classList.remove('o9md'); release()},{passive:true});
+addEventListener('pointercancel',e=>{if(e.pointerType==='touch')return; root.classList.remove('o9md'); release(true)},{passive:true});
+root.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!ST.held)leave()});
+addEventListener('dragstart',()=>{root.classList.remove('o9md'); release(true)});
+addEventListener('blur',()=>{root.classList.remove('o9md','o9bg'); clearTimeout(pend); T=null; release(true); leave()});
+/* ---- finger */
+const scrolled=()=>{ if(!T)return; const d=Math.abs(scrollY-T.sy); if(!T.engaged){ if(d>4){T.scroll=true; clearTimeout(pend)} } else if(d>12){T.scroll=true; release(true)} };
+addEventListener('scroll',()=>{scrolledAt=now_(); scrolled()},{passive:true});
+addEventListener('touchstart',e=>{ clearTimeout(lift); clearTimeout(pend);
+  if(e.touches.length>1){ if(T){T.scroll=true} release(true); return }          // pinch: not a press
+  const f=e.touches[0];
+  T={x0:f.clientX,y0:f.clientY,sy:scrollY,t:now_(),engaged:false, scroll:now_()-scrolledAt<120};   // a touch that stops a fling is not a press
+  if(!onText(e.target,f.clientX,f.clientY)) root.classList.add('o9bg');
+  ST.near=true; move(f.clientX,f.clientY);
+  const t0=T, go=()=>{ if(T!==t0||T.scroll||Math.abs(scrollY-T.sy)>4)return; if(onContact()&&!onBtn(T.x0,T.y0,44))return; T.engaged=true; press() };
+  if(!T.scroll) pend=setTimeout(()=>requestAnimationFrame(go),150);       // one frame later: a finger that already moved is handled first
+},{passive:true});
+addEventListener('touchmove',e=>{ if(!T)return; const f=e.touches[0]; move(f.clientX,f.clientY);
+  if(!T.engaged&&Math.hypot(f.clientX-T.x0,f.clientY-T.y0)>10){T.scroll=true; clearTimeout(pend)} scrolled() },{passive:true});
+const end=cancel=>e=>{ if(!T||e.touches.length)return; clearTimeout(pend); const t=T; T=null; root.classList.remove('o9bg');
+  if(t.engaged) release(cancel||t.scroll);
+  else if(!cancel&&!t.scroll&&now_()-t.t<300&&(!onContact()||onBtn(t.x0,t.y0,44))) wave(onContact()?1:.5);   // tap: one wave
+  lift=setTimeout(leave,t.scroll?0:450); };
+addEventListener('touchend',end(false),{passive:true}); addEventListener('touchcancel',end(true),{passive:true});
+addEventListener('contextmenu',e=>{if(T&&root.classList.contains('o9bg'))e.preventDefault()});   // Android long-press on the background
+/* ---- one step per drawn frame (called from the page's own loop) */
+window.__i9step=t=>{
+ const dt=Math.min(.05,last?Math.max(0,(t-last)/1000):.016); last=t;
+ const kT=ST.near?1:0, follow=1-Math.exp(-dt*18);
+ ST.x+=(ST.tx-ST.x)*follow; ST.y+=(ST.ty-ST.y)*follow;
+ let n=Math.max(1,Math.ceil(dt*120)); const h=dt/n;
+ while(n--){ ST.k+=(kT-ST.k)*(1-Math.exp(-h*(kT?6:2.4)));
+  if(ST.held){ST.p+=(1-ST.p)*(1-Math.exp(-h/.22)); ST.pv=0} else {const w0=2*Math.PI*1.6,z=.42; ST.pv+=(-w0*w0*ST.p-2*z*w0*ST.pv)*h; ST.p+=ST.pv*h}
+  for(let i=0;i<3;i++){const m=ST.m[i]; if(!m||ST.k<.02){ST.m[i]=[ST.x,ST.y];continue} const a=1-Math.exp(-h*[2.6,5,12][i]); m[0]+=(ST.x-m[0])*a; m[1]+=(ST.y-m[1])*a} }
+ for(const w of ST.wv) w.age=(now_()-w.t)/1000; while(ST.wv.length&&ST.wv[0].age>2) ST.wv.shift();
+ if(Math.abs(kT-ST.k)<.003) ST.k=kT; if(!ST.held&&Math.abs(ST.p)<.003&&Math.abs(ST.pv)<.04){ST.p=0;ST.pv=0}
+ const lag=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])>.001;
+ const moving=ST.k!==kT||(ST.held?ST.p<.997:ST.p!==0)||ST.wv.length>0||(ST.k>0&&(lag([ST.x,ST.y],[ST.tx,ST.ty])||ST.m.some(m=>m&&lag(m,[ST.x,ST.y]))));
+ const zero=!ST.k&&!ST.p&&!ST.wv.length;
+ if(!(zero&&ST.zero)) put({x:ST.x,y:ST.y,u:E.u(),k:ST.k,p:ST.p,m:ST.m,wv:ST.wv});
+ ST.zero=zero; if(moving) E.wake();           // settled: stop drawing, the picture stays
+};
+}
+}
+</script></html>
