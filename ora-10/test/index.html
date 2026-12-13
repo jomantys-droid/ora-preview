@@ -548,11 +548,11 @@ let last=0, ft=[], hold=120, st=[];
 function draw(now){ const u=reduce?Math.round(p):p; tSurf+=Math.min(.05,(now-tPrev)/1000)*(1-sm(3.08,FALL0,u)); tPrev=now; const t=FIX!==null?FIX:(reduce?2:tSurf);
  U.uBr.value=reduce?0:Math.sin(tSurf*Math.PI/3)*U.uSh.value*4/innerHeight; if(window.__i9step)__i9step(now); dom(reduce?u:p); spec(u); gl(u,t); }
 const PERF=Q.has('perf')||Q.has('meter'); const Pf={g:[],n:0,late:0,breath:false};
-let userAt=performance.now(), lastDraw=0, slow=false, wasIdle=true, nextU=false;
+let userAt=performance.now(), bad=0, lastDraw=0, slow=false, wasIdle=true, nextU=false;
 const seen=()=>{userAt=performance.now()};
 for(const n of ['pointermove','pointerdown','touchstart','touchmove','scroll','keydown','wheel'])addEventListener(n,seen,{passive:true});
 function loop(now){ requestAnimationFrame(loop);
- const dt=Math.min(.05,last?(now-last)/1000:.016), gap=last?now-last:16; last=now;
+ const dt=Math.max(0,Math.min(.05,last?(now-last)/1000:.016)), gap=last?now-last:16; last=now;
  const vm=(p>FALL0-.02&&p<3.99)?1.15:3.2; p+=cl((tp-p)*(1-Math.exp(-dt*9)),-vm*dt,vm*dt); if(Math.abs(tp-p)<3e-4)p=tp;
  ptr.x+=(ptr.tx-ptr.x)*(1-Math.exp(-dt*7)); ptr.y+=(ptr.ty-ptr.y)*(1-Math.exp(-dt*7)); ptr.k+=(ptr.tk-ptr.k)*(1-Math.exp(-dt*(ptr.tk?6:2.4)));
  const idle=p===tp&&now-lastInput>600;
@@ -564,7 +564,7 @@ function loop(now){ requestAnimationFrame(loop);
    if(Pf.breath&&now-lastDraw>=31){lastDraw=now; draw(now)} return}            // breathing at 30 fps, then at rest
  if(reduce&&!dirty&&p===tp)return; dirty=false; Pf.breath=false;
  if(!wasIdle&&gap<500){ if(PERF){Pf.n++; Pf.g.push(gap); if(Pf.g.length>120)Pf.g.shift(); if(gap>25)Pf.late++}
-   if(hold>0)hold--; else if(FIX===null&&!Q.has('dpr')){ft.push(gap); if(ft.length>=45){const m=ft.reduce((a,b)=>a+b)/ft.length; ft=[]; if(m>22)slow=true}} }
+   if(hold>0)hold--; else if(FIX===null&&!Q.has('dpr')){ft.push(gap); if(ft.length>=60){const md=ft.slice().sort((a,b)=>a-b)[30]; ft=[]; bad=md>22?bad+1:0; if(bad>=(dpr>1.01?2:4)){slow=true;bad=0}}} }
  wasIdle=false; lastDraw=now; draw(now); }
 if(PERF){const M=document.body.appendChild(document.createElement('button')); M.id='perf';
  M.style.cssText='position:fixed;left:50%;translate:-50% 0;top:env(safe-area-inset-top,0);z-index:30;background:#000;color:#fff;border:1px solid #666;font:11px/1.5 monospace;padding:6px 8px;white-space:pre';
@@ -588,7 +588,7 @@ if(R&&!reduce){
 const E=window.__i9env, {U,FU,THREE,phone}=E;
 const sm01=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}, ss=(a,b,x)=>sm01((x-a)/(b-a));
 const btn=document.querySelector('#c4 .btn'), cards=document.querySelector('#c1 .cards'), cardEls=[...document.querySelectorAll('#c1 .card')];
-const root=document.documentElement, fine=matchMedia('(pointer:fine)').matches, now_=()=>performance.now();
+const root=document.documentElement, now_=()=>performance.now();
 const ST={x:.5,y:.5,tx:.5,ty:.5,k:0,p:0,pv:0,near:false,held:false,heldAt:0,str:1,m:[null,null,null],wv:[],zero:true,presses:0,
   hist:[],fastAt:-1e9,grab:null,off:[0,0],back:null,cu:null,pl:null,chOn:false,chT:0,ch:0,ring:null,wake:false,lite:false,glint:false};
 window.__live=ST;
@@ -695,7 +695,8 @@ for(const n of ['pointermove','pointerdown','touchstart','wheel','keydown','scro
 
 /* ---- desktop: a thin ring of light joins the cursor over material that answers */
 let ringEl=null, mx=-99, my=-99, over=null;
-if(fine){ ringEl=document.body.appendChild(document.createElement('div')); ringEl.id='ring'; ringEl.setAttribute('aria-hidden','true'); ringEl.appendChild(document.createElement('i')) }
+/* made on the first real mouse movement, so touch-only devices never get it */
+const ringMake=()=>{ if(ringEl)return; ringEl=document.body.appendChild(document.createElement('div')); ringEl.id='ring'; ringEl.setAttribute('aria-hidden','true'); ringEl.appendChild(document.createElement('i')) };
 const ringShow=()=>{ if(!ringEl)return; const u=E.u(), ui=over&&over.closest&&over.closest('a,button,input,textarea,select,label');
   const ok=mx>=0&&!(u>2.55&&u<3.8)&&(!ui||(onContact()&&btn.contains(over)));
   ringEl.classList.toggle('on',ok); ringEl.style.transform=`translate(${mx}px,${my}px)` };
@@ -706,7 +707,7 @@ const mouseOnly=e=>e.pointerType!=='touch'&&!T;
 /* is the point on actual letters (then leave text selection alone) */
 function onText(el,x,y){ for(const n of el.childNodes){ if(n.nodeType!==3||!n.textContent.trim())continue; const g=document.createRange(); g.selectNodeContents(n);
   for(const r of g.getClientRects()) if(x>=r.left-4&&x<=r.right+4&&y>=r.top-4&&y<=r.bottom+4) return true; } return false }
-addEventListener('pointermove',e=>{if(!mouseOnly(e))return; clearTimeout(lift); ST.near=true; mx=e.clientX; my=e.clientY; over=e.target; ringShow(); move(e.clientX,e.clientY)},{passive:true});
+addEventListener('pointermove',e=>{if(!mouseOnly(e))return; if(e.pointerType==='mouse')ringMake(); clearTimeout(lift); ST.near=true; mx=e.clientX; my=e.clientY; over=e.target; ringShow(); move(e.clientX,e.clientY)},{passive:true});
 addEventListener('pointerdown',e=>{if(!mouseOnly(e)||e.button!==0)return; clearTimeout(lift); ST.near=true; mx=e.clientX; my=e.clientY; over=e.target; ringShow(); move(e.clientX,e.clientY); ST.x=ST.tx; ST.y=ST.ty;
   if(onContact()&&!onBtn(e.clientX,e.clientY,60))return;
   if(!onText(e.target,e.clientX,e.clientY)) root.classList.add('o9md');        // dragging on the background selects no text
